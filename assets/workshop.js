@@ -23,7 +23,7 @@ const search = document.querySelector('#equipment input');
 const catalog = document.querySelector('#inventory');
 const message = document.querySelector('.empty');
 const count = document.querySelector('.catalog-note [role=status]');
-const normalise = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+const normalise = text => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function filterTools() {
   const query = normalise(search.value);
   let shown = 0;

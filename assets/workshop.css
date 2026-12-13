@@ -35,8 +35,11 @@
 .equipment-grid img{transition:transform .4s}
 .equipment-grid a:hover img{transform:scale(1.035)}
 .equipment-grid h3{margin:26px 6% 14px;font-size:clamp(23px,2vw,34px)}
-.equipment-grid ul{margin-inline:6%;color:#30445c}
-.equipment-grid li+li{margin-top:6px}
+.equipment-grid ul{margin-inline:6%;padding:0;list-style:none}
+.equipment-grid li{border-top:1px solid #dfe6ef;padding:11px 0;line-height:1.45}
+.equipment-grid li strong{font-weight:600;display:block}
+.equipment-grid li span{color:#45576e;font-size:15px}
+.equipment-grid li:last-child{padding-bottom:0}
 .empty button{color:var(--signal);text-decoration:underline}
 .next-build{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding-block:90px;max-width:1280px}
 .next-build img{border-radius:12px}
