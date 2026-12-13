@@ -1,1463 +1,576 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
-<title>Aqib Habib — Engineering Dossier</title>
-<meta name="description" content="Aqib Habib — Aircraft design and certification engineer. Explore aerospace projects, flight dynamics, autonomous systems and research at the Technical University of Munich." />
-
-<!-- Open Graph -->
-<meta property="og:title" content="Aqib Habib — Autonomous Systems and Flight Control" />
-<meta property="og:description" content="Aircraft design, certification, flight dynamics and autonomous systems. Explore the engineering portfolio of Aqib Habib." />
-<meta property="og:type" content="website" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --ink:#0A1018;
-  --ink-1:#0D1622;
-  --ink-2:#12202F;
-  --ink-3:#16263A;
-  --line:#21344C;
-  --line-soft:#162638;
-  --text:#EAF0F8;
-  --muted:#92A4C0;
-  --muted-2:#6E8099;
-  --signal:#45E3B8;
-  --signal-dim:#2BBF97;
-  --alert:#FFB454;
-  --blue:#5B8DEF;
-  --maxw:1140px;
-  --r:14px;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-
-body{
-  margin:0;
-  background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(69,227,184,.06), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgba(91,141,239,.05), transparent 55%),
-    var(--ink);
-  color:var(--text);
-  font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  font-weight:300;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  letter-spacing:.1px;
-  overflow-x:hidden;
-}
-
-a{color:inherit;text-decoration:none}
-
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-
-.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
-
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
-
-.eyebrow{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--signal);
-  display:inline-flex;align-items:center;gap:10px;
-}
-.eyebrow::before{
-  content:"";width:26px;height:1px;background:var(--signal);opacity:.6;display:inline-block;
-}
-
-.skip{position:absolute;left:-999px;top:8px;background:var(--signal);color:#04130d;padding:10px 16px;border-radius:8px;z-index:200;font-weight:600}
-.skip:focus{left:12px}
-
-:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
-
-/* ---------------- NAV ---------------- */
-header.nav{
-  position:sticky;top:0;z-index:100;
-  backdrop-filter:saturate(140%) blur(10px);
-  background:rgba(10,16,24,.72);
-  border-bottom:1px solid var(--line-soft);
-}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:12px;font-family:"Space Grotesk";font-weight:600;letter-spacing:.02em}
-.brand .mark{
-  width:30px;height:30px;border:1px solid var(--line);border-radius:8px;
-  display:grid;place-items:center;position:relative;background:var(--ink-2);
-}
-.brand .mark::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:0 0 0 0 rgba(69,227,184,.0)}
-.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--signal)}
-.brand small{color:var(--muted-2);font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;display:block;margin-top:1px}
-
-.nav-links{display:flex;align-items:center;gap:28px}
-.nav-links a{font-family:"IBM Plex Mono";font-size:13px;letter-spacing:.04em;color:var(--muted);transition:color .2s}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{
-  border:1px solid var(--line);padding:9px 16px;border-radius:9px;color:var(--text)!important;
-  font-family:"IBM Plex Mono";font-size:13px;transition:.2s;
-}
-.nav-cta:hover{border-color:var(--signal);color:var(--signal)!important;box-shadow:0 0 24px rgba(69,227,184,.12)}
-
-.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:42px;height:38px;cursor:pointer}
-
-/* ---------------- HERO ---------------- */
-.hero{padding:74px 0 40px;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
-.hero h1{font-size:clamp(34px,5vw,58px);margin:20px 0 0}
-.hero h1 .accent{color:var(--signal)}
-.hero .lede{color:var(--muted);font-size:clamp(16px,1.5vw,18.5px);max-width:36em;margin-top:22px;font-weight:300}
-.hero .lede b{color:var(--text);font-weight:500}
-
-.id-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.chip{
-  font-family:"IBM Plex Mono";font-size:12.5px;color:var(--muted);
-  border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:var(--ink-1);
-  display:inline-flex;gap:8px;align-items:center;
-}
-.chip i{width:6px;height:6px;border-radius:50%;background:var(--signal-dim);display:inline-block}
-
-.hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.btn{
-  font-family:"IBM Plex Mono";font-size:13.5px;letter-spacing:.03em;
-  padding:12px 20px;border-radius:11px;border:1px solid var(--line);
-  display:inline-flex;align-items:center;gap:10px;transition:.2s;cursor:pointer;background:none;color:var(--text)
-}
-.btn.primary{background:var(--signal);color:#04130d;border-color:var(--signal);font-weight:500}
-.btn.primary:hover{box-shadow:0 0 34px rgba(69,227,184,.32);transform:translateY(-1px)}
-.btn.ghost:hover{border-color:var(--signal);color:var(--signal)}
-.btn svg{width:15px;height:15px}
-
-/* marquee strip */
-.strip{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);margin-top:48px;background:var(--ink-1)}
-.strip-inner{display:flex;gap:46px;padding:16px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.strip-track{display:flex;gap:46px;animation:slide 38s linear infinite;white-space:nowrap}
-.strip span{font-family:"IBM Plex Mono";font-size:13px;color:var(--muted);letter-spacing:.06em}
-.strip span b{color:var(--signal-dim);font-weight:500}
-@keyframes slide{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion: reduce){.strip-track{animation:none}}
-
-/* ---------------- SECTION SHELL ---------------- */
-section{padding:90px 0;border-top:1px solid var(--line-soft)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:42px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(26px,3.4vw,40px)}
-.sec-head p{color:var(--muted);max-width:34em;margin:12px 0 0;font-size:16px}
-.tag{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.18em;color:var(--muted-2);text-transform:uppercase;text-align:right;white-space:nowrap}
-
-/* ---------------- WORK ---------------- */
-.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.card{
-  border:1px solid var(--line);border-radius:var(--r);background:
-   linear-gradient(180deg,var(--ink-2),var(--ink-1));
-  overflow:hidden;display:flex;flex-direction:column;
-  transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease;
-  position:relative;
-}
-.card:hover{transform:translateY(-4px);border-color:var(--signal-dim);box-shadow:0 26px 60px -36px rgba(0,0,0,.85)}
-
-.card .thumb svg{position:absolute;inset:0;width:100%;height:100%;background:#0a1119;display:block}
-.card .thumb{height:198px;position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line-soft);background:#0a1119}
-.card .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.05) 45%,transparent 55%);transform:translateX(-120%);animation:thumbSheen 10s ease-in-out infinite;pointer-events:none}
-.card .thumb .panel-box{fill:rgba(8,16,26,.52);stroke:#20354c;stroke-width:1}
-.card .thumb .line-soft{stroke:#173149;stroke-width:1}
-.card .thumb .line-sig{stroke:#45E3B8;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.card .thumb .line-blue{stroke:#5B8DEF;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.card .thumb .line-alert{stroke:#FFB454;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.card .thumb .dash{stroke-dasharray:6 7;animation:dashFlow 8s linear infinite}
-.card .thumb .dash-slow{stroke-dasharray:4 8;animation:dashFlow 12s linear infinite}
-.card .thumb .node{fill:#0e1c2a;stroke:#45E3B8;stroke-width:1.6}
-.card .thumb .label{fill:#94a7c1;font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.08em}
-.card .thumb .label-strong{fill:#EAF0F8;font-family:"IBM Plex Mono";font-size:10px;letter-spacing:.08em}
-.card .thumb .glow-fill{filter:drop-shadow(0 0 10px rgba(69,227,184,.28))}
-.card .thumb .pulse-dot{animation:pulseDot 2.7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.card .thumb .spin{animation:rotorSpin 4s linear infinite;transform-box:fill-box;transform-origin:center}
-.card .thumb .float{animation:thumbFloat 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.card .thumb .scan{animation:scanPulse 4.2s ease-in-out infinite}
-@keyframes thumbSheen{0%,18%,100%{transform:translateX(-120%)}26%,34%{transform:translateX(120%)}}
-@keyframes dashFlow{to{stroke-dashoffset:-120}}
-@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.72}}
-@keyframes rotorSpin{to{transform:rotate(360deg)}}
-@keyframes thumbFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
-@keyframes scanPulse{0%,100%{opacity:.35}50%{opacity:.9}}
-@media (prefers-reduced-motion: reduce){.card .thumb::after,.card .thumb .dash,.card .thumb .dash-slow,.card .thumb .pulse-dot,.card .thumb .spin,.card .thumb .float,.card .thumb .scan{animation:none}}
-.card-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
-.kicker{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;color:var(--signal-dim);text-transform:uppercase;display:flex;justify-content:space-between}
-.kicker .yr{color:var(--muted-2)}
-.card h3{font-size:20px}
-.card p{color:var(--muted);font-size:14.5px;margin:0;font-weight:300}
-.stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px}
-.stack b{font-family:"IBM Plex Mono";font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--line-soft);border-radius:6px;padding:3px 8px}
-.card-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
-.card-links a{
-  font-family:"IBM Plex Mono";font-size:12.5px;color:var(--text);display:inline-flex;gap:7px;align-items:center;
-  padding:7px 10px;border:1px solid var(--line-soft);border-radius:8px;background:rgba(255,255,255,.018);
-  text-decoration:underline;text-decoration-color:var(--signal-dim);text-underline-offset:3px;
-  transition:color .2s,border-color .2s,background .2s,transform .2s;
-}
-.card-links a svg{width:14px;height:14px}
-.card-links a.muted{color:var(--muted)}
-.card-links a.detail-link{
-  color:#04130d;
-  background:var(--signal);
-  border-color:var(--signal);
-  font-weight:500;
-  text-decoration:none;
-}
-.card-links a.detail-link:hover{
-  color:#04130d;
-  background:#67e9c7;
-  border-color:#67e9c7;
-  box-shadow:0 0 22px rgba(69,227,184,.18);
-}
-.card-links a:hover,.card-links a.muted:hover{
-  color:var(--signal);border-color:var(--signal-dim);background:rgba(69,227,184,.065);transform:translateY(-1px);
-}
-.card-links a:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-
-/* ---------------- RESEARCH ---------------- */
-.research{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
-.pub{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:linear-gradient(180deg,var(--ink-2),var(--ink-1));display:flex;flex-direction:column;min-width:0}
-.pub .status{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.14em;color:var(--alert);border:1px solid rgba(255,180,84,.3);border-radius:999px;padding:5px 11px;text-transform:uppercase}
-.pub .status.semester{color:var(--signal);border-color:rgba(69,227,184,.3)}
-.pub .status.bachelor{color:var(--blue);border-color:rgba(91,141,239,.35)}
-.pub .status-dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
-.pub h3{font-size:22px;margin:16px 0 0}
-.pub .authors{color:var(--muted);font-size:14px;margin-top:8px}
-.pub .venue{font-family:"IBM Plex Mono";font-size:13px;color:var(--signal-dim);margin-top:12px}
-.pub p{color:var(--muted);font-size:14.5px;margin-top:14px}
-.pub .card-links{margin-top:auto}
-.research-methods{margin-top:22px}
-.research-methods h3{font-size:18px;margin:0 0 14px}
-.obs-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.obs-list li{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--ink-1);display:flex;gap:14px;align-items:flex-start}
-.obs-list .badge{font-family:"IBM Plex Mono";font-size:12px;color:var(--signal);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-width:90px;text-align:center;background:var(--ink-2)}
-.obs-list .badge.amber{color:var(--alert)}
-.obs-list .badge.blue{color:var(--blue)}
-.obs-list h4{margin:0;font-family:"Space Grotesk";font-size:15px;font-weight:600}
-.obs-list span{color:var(--muted);font-size:13.5px}
-@media (max-width:700px){.obs-list{grid-template-columns:1fr}}
-
-/* ---------------- EXPERIENCE ---------------- */
-.timeline{position:relative;margin-top:8px}
-.tl-item{display:grid;grid-template-columns:160px 1fr;gap:30px;padding:26px 0;border-top:1px solid var(--line-soft)}
-.tl-item:first-child{border-top:none}
-.tl-when{font-family:"IBM Plex Mono";font-size:12.5px;color:var(--muted-2)}
-.tl-when .now{color:var(--signal)}
-.tl-where{display:flex;flex-direction:column;gap:6px}
-.tl-where h3{font-size:19px}
-.tl-where .role{font-family:"IBM Plex Mono";font-size:12.5px;color:var(--signal-dim);letter-spacing:.04em}
-.tl-where ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
-.tl-where ul li{margin-bottom:5px}
-.tl-where ul li::marker{color:var(--signal-dim)}
-
-.exp-groups{
-  display:grid;
-  gap:28px;
-}
-.exp-group{
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  padding:24px;
-  background:
-    radial-gradient(300px 150px at 95% 0%, rgba(69,227,184,.06), transparent 62%),
-    linear-gradient(180deg,var(--ink-2),var(--ink-1));
-  position:relative;
-  overflow:hidden;
-}
-.exp-group::before{
-  content:"";
-  position:absolute;
-  inset:0 0 auto 0;
-  height:2px;
-  background:linear-gradient(90deg,var(--signal),transparent 78%);
-  opacity:.55;
-}
-.exp-group.student-research::before{
-  background:linear-gradient(90deg,var(--blue),var(--signal),transparent 82%);
-}
-.exp-group-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:18px;
-  padding-bottom:18px;
-  border-bottom:1px solid var(--line-soft);
-}
-.exp-group-title{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.exp-group-icon{
-  width:40px;
-  height:40px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  display:grid;
-  place-items:center;
-  color:var(--signal);
-  background:rgba(69,227,184,.045);
-  flex:0 0 auto;
-}
-.exp-group-icon svg{width:20px;height:20px}
-.exp-group-head h3{
-  font-size:22px;
-  margin:0;
-}
-.exp-group-head p{
-  color:var(--muted);
-  font-size:14px;
-  margin:6px 0 0;
-  max-width:46em;
-}
-.exp-group-tag{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:11px;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--muted-2);
-  white-space:nowrap;
-  padding-top:5px;
-}
-.exp-group .timeline{
-  margin-top:0;
-}
-.exp-group .tl-item{
-  padding:24px 0;
-}
-.exp-group .tl-item:last-child{
-  padding-bottom:0;
-}
-.exp-group .tl-item:first-child{
-  border-top:none;
-}
-@media (max-width:760px){
-  .exp-group{padding:20px}
-  .exp-group-head{flex-direction:column}
-  .exp-group-tag{white-space:normal}
-}
-
-/* ---------------- EDUCATION ---------------- */
-.education-grid{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:18px;
-  align-items:stretch;
-}
-.edu-card{
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  padding:22px;
-  background:
-    radial-gradient(260px 120px at 85% 0%, rgba(91,141,239,.08), transparent 62%),
-    linear-gradient(180deg,var(--ink-2),var(--ink-1));
-  position:relative;
-  overflow:hidden;
-}
-.edu-card::before{
-  content:"";
-  position:absolute;
-  inset:0 0 auto 0;
-  height:2px;
-  background:linear-gradient(90deg,var(--signal),transparent 75%);
-  opacity:.55;
-}
-.edu-card.featured{
-  grid-row:span 2;
-  background:
-    radial-gradient(320px 160px at 75% 0%, rgba(69,227,184,.10), transparent 62%),
-    linear-gradient(180deg,var(--ink-2),var(--ink-1));
-}
-.edu-top{display:flex;gap:16px;align-items:flex-start}
-.edu-icon{
-  width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
-  display:grid;place-items:center;flex:0 0 auto;color:var(--signal);
-  background:rgba(69,227,184,.045);
-}
-.edu-icon svg{width:22px;height:22px}
-.edu-period{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:11px;
-  letter-spacing:.13em;
-  color:var(--signal-dim);
-  text-transform:uppercase;
-  margin-bottom:7px;
-}
-.edu-card h3{font-size:20px;margin:0}
-.edu-degree{color:var(--text);font-size:14.5px;margin:7px 0 0;font-weight:400}
-.edu-focus{color:var(--muted);font-size:14.5px;margin:16px 0 0}
-.edu-highlights{margin:18px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
-.edu-highlights li{margin-bottom:7px}
-.edu-highlights li::marker{color:var(--signal-dim)}
-.edu-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.edu-badges span{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:11.5px;
-  color:var(--muted);
-  border:1px solid var(--line-soft);
-  border-radius:999px;
-  padding:5px 9px;
-  background:rgba(255,255,255,.014);
-}
-.edu-card.compact .edu-top{gap:14px}
-.edu-card.compact h3{font-size:17px}
-.edu-card.compact .edu-icon{width:36px;height:36px;border-radius:10px}
-.edu-card.compact .edu-icon svg{width:19px;height:19px}
-@media (max-width:900px){
-  .education-grid{grid-template-columns:1fr}
-  .edu-card.featured{grid-row:auto}
-}
-
-
-/* ---------------- ACHIEVEMENTS ---------------- */
-.achievements-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-}
-.achievement-card{
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  padding:20px;
-  background:
-    radial-gradient(220px 100px at 80% 0%, rgba(255,180,84,.075), transparent 62%),
-    linear-gradient(180deg,var(--ink-2),var(--ink-1));
-  position:relative;
-  overflow:hidden;
-  min-height:178px;
-}
-.achievement-card::before{
-  content:"";
-  position:absolute;
-  inset:0 0 auto 0;
-  height:2px;
-  background:linear-gradient(90deg,var(--alert),transparent 78%);
-  opacity:.58;
-}
-.achievement-top{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:12px;
-}
-.achievement-icon{
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  display:grid;
-  place-items:center;
-  color:var(--alert);
-  background:rgba(255,180,84,.055);
-  flex:0 0 auto;
-}
-.achievement-icon svg{width:20px;height:20px}
-.achievement-card h3{font-size:17px;margin:0}
-.achievement-meta{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:11px;
-  letter-spacing:.12em;
-  color:var(--signal-dim);
-  text-transform:uppercase;
-  margin:4px 0 0;
-}
-.achievement-card p{
-  color:var(--muted);
-  font-size:14px;
-  margin:12px 0 0;
-}
-.achievement-card strong{color:var(--text);font-weight:500}
-
-
-/* ---------------- DOCUMENT / EVIDENCE LINKS ---------------- */
-.evidence-links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:14px;
-}
-.evidence-link{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  border:1px solid var(--line-soft);
-  border-radius:999px;
-  padding:7px 11px;
-  color:var(--muted);
-  background:rgba(255,255,255,.016);
-  font-family:"IBM Plex Mono",monospace;
-  font-size:11.5px;
-  letter-spacing:.03em;
-  transition:color .2s,border-color .2s,background .2s,transform .2s;
-}
-.evidence-link::before{
-  content:"↗";
-  color:var(--signal-dim);
-  font-size:12px;
-}
-.evidence-link:hover{
-  color:var(--signal);
-  border-color:var(--signal-dim);
-  background:rgba(69,227,184,.055);
-  transform:translateY(-1px);
-}
-.evidence-link.is-disabled{
-  opacity:.45;
-  pointer-events:none;
-  cursor:not-allowed;
-  text-decoration:none;
-}
-.evidence-link.is-disabled::before{content:"—";color:var(--muted-2)}
-.document-hub{
-  margin:26px 0;
-  border:1px solid var(--line);
-  border-radius:var(--r);
-  padding:20px 22px;
-  background:
-    radial-gradient(260px 120px at 90% 0%, rgba(69,227,184,.08), transparent 62%),
-    linear-gradient(180deg,var(--ink-2),var(--ink-1));
-}
-.document-hub h3{
-  font-size:18px;
-  margin:0;
-}
-.document-hub p{
-  color:var(--muted);
-  font-size:14px;
-  margin:8px 0 0;
-}
-@media (max-width:900px){.achievements-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.achievements-grid{grid-template-columns:1fr}}
-
-/* ---------------- SKILLS ---------------- */
-.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.skill-col{border:1px solid var(--line);border-radius:var(--r);padding:22px;background:linear-gradient(180deg,var(--ink-2),var(--ink-1))}
-.skill-col h3{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--signal-dim);margin:0 0 16px}
-.skill-col ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.skill-col li{font-family:"IBM Plex Mono";font-size:12.5px;color:var(--text);border:1px solid var(--line-soft);border-radius:7px;padding:6px 11px;background:rgba(255,255,255,.012)}
-
-.creds{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.creds .c{font-family:"IBM Plex Mono";font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:7px 12px}
-
-
-/* ---------------- REFERENCES ---------------- */
-.references-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-  margin-top:18px;
-}
-.reference-card{
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:18px 20px;
-  background:linear-gradient(180deg,var(--ink-2),var(--ink-1));
-}
-.reference-card h4{
-  font-family:"Space Grotesk",sans-serif;
-  font-size:16px;
-  font-weight:600;
-  margin:0 0 4px;
-  color:var(--text);
-}
-.reference-role{
-  font-family:"IBM Plex Mono",monospace;
-  font-size:12px;
-  color:var(--signal-dim);
-  margin:0 0 4px;
-}
-.reference-company{
-  color:var(--muted);
-  font-size:13.5px;
-  margin:0 0 10px;
-}
-.reference-contact{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
-}
-.reference-action{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  min-width:92px;
-  border:1px solid var(--line-soft);
-  border-radius:10px;
-  padding:8px 10px;
-  background:rgba(255,255,255,.018);
-  color:var(--muted);
-  font-family:"IBM Plex Mono",monospace;
-  font-size:12px;
-  transition:color .2s, border-color .2s, transform .2s, background .2s;
-}
-.reference-action svg{
-  width:15px;
-  height:15px;
-  flex:0 0 auto;
-}
-.reference-action:hover{
-  color:var(--signal);
-  border-color:var(--signal-dim);
-  background:rgba(69,227,184,.055);
-  transform:translateY(-1px);
-}
-.reference-action.is-disabled{
-  opacity:.45;
-  pointer-events:none;
-  cursor:not-allowed;
-}
-
-@media (max-width:760px){
-  .references-grid{grid-template-columns:1fr}
-}
-
-/* ---------------- CONTACT ---------------- */
-.contact{text-align:center}
-.contact h2{font-size:clamp(30px,5vw,52px);max-width:16em;margin:0 auto}
-.contact p{color:var(--muted);max-width:30em;margin:20px auto 0}
-.links-row{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:36px}
-.link-btn{
-  border:1px solid var(--line);border-radius:12px;padding:14px 20px;
-  font-family:"IBM Plex Mono";font-size:13.5px;display:inline-flex;align-items:center;gap:11px;transition:.2s;color:var(--text)
-}
-.link-btn:hover{border-color:var(--signal);color:var(--signal);transform:translateY(-2px)}
-.link-btn svg{width:17px;height:17px}
-
-footer{border-top:1px solid var(--line-soft);padding:34px 0;color:var(--muted-2);font-family:"IBM Plex Mono";font-size:12px}
-.foot-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-/* ---------------- RESPONSIVE ---------------- */
-@media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr;gap:38px}
-  .research{grid-template-columns:1fr}
-  .work-grid{grid-template-columns:1fr}
-  .skill-grid{grid-template-columns:1fr}
-  .nav-links{
-    position:fixed;inset:64px 0 auto 0;flex-direction:column;align-items:flex-start;
-    gap:0;background:var(--ink-1);border-bottom:1px solid var(--line);padding:8px 0;
-    transform:translateY(-120%);transition:transform .3s ease;
-  }
-  .nav-links.open{transform:none}
-  .nav-links a{width:100%;padding:14px 28px}
-  .nav-links .nav-cta{margin:8px 28px;width:calc(100% - 56px);justify-content:center}
-  .menu-btn{display:block}
-  .tl-item{grid-template-columns:1fr;gap:10px}
-}
-@media (max-width:560px){
-  .wrap{padding:0 20px}
-  .readouts{grid-template-columns:1fr 1fr}
-  .readouts .readout:last-child{grid-column:1/-1}
-  section{padding:64px 0}
-}
-</style>
-<link rel="stylesheet" href="assets/dossier.css">
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="assets/ah.svg" rel="icon"/>
+<title>Aqib Habib — Aerospace Engineer</title>
+<meta content="Aqib Habib — Aircraft design and certification engineer. Explore aerospace projects, flight dynamics, autonomous systems and research at the Technical University of Munich." name="description"/>
+<meta content="Aqib Habib — Autonomous Systems and Flight Control" property="og:title"/>
+<meta content="Aircraft design, certification, flight dynamics and autonomous systems. Explore the engineering portfolio of Aqib Habib." property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="assets/flight.css" rel="stylesheet"/><link href="assets/portfolio.css" rel="stylesheet"/></head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
-
-<!-- ===================== NAV ===================== -->
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top" aria-label="Aqib Habib home">
-      <span class="mark"><span class="dot"></span></span>
-      <span>Aqib Habib</span>
-      <!-- <span>Aqib Habib<small>CONTROL SYSTEMS - UAVs - MECHANICAL DESIGN </small></span> -->
-    </a>
-    <nav class="nav-links" id="navlinks" aria-label="Primary">
-      <a href="#work">Selected Projects</a>
-      <a href="#research">Research</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#achievements">Achievements</a>
-      <a href="#skills">Skills</a>
-      <a href="my-story.html">My Story</a>
-      <a class="nav-cta" href="#contact">Make contact ↗</a>
-    </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-  </div>
+<a class="skip" href="#work">Skip To Work</a>
+<header class="mast">
+<div class="frame">
+<a aria-label="Aqib Habib home" class="identity" href="#top"><svg aria-hidden="true" class="ah" viewBox="0 0 64 36"><path d="M0 34 24 2h9l-8 32h-8l5-19L9 34zm30 0 8-32h8l-3 12h10l3-12h8l-8 32h-8l3-13H41l-3 13z" fill="currentColor"></path><path d="M0 22 17 2h-7z" fill="#ff803b"></path></svg></a>
+<nav aria-label="Primary" id="navlinks">
+<a aria-current="location" href="#top">Overview</a>
+<a href="#work">Projects</a>
+<a href="#research">Research</a>
+<a href="#experience">Experience</a>
+<a href="my-story.html">My Story</a>
+</nav>
+<a class="reach" href="#contact">Get In Touch <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+<button aria-controls="navlinks" aria-expanded="false" aria-label="Navigation Menu" id="menuBtn"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M2 8h20M2 16h20"></path></svg></button>
+</div>
 </header>
-
 <main id="top">
-
-<section class="hero" style="border-top:none"><div class="wrap"><div class="hero-grid"><div><span class="eyebrow">Personnel dossier / 007</span><h1>Aqib<span>Habib.</span></h1><p class="lede">Aerospace engineer. Aircraft designer. Systems thinker.<br>I turn complex flight problems into models, control systems and hardware built for the real world.</p><div class="id-row"><span class="chip">Munich, Germany</span><span class="chip">Aerospace · Autonomy · Design</span></div><div class="hero-cta"><a class="btn primary" href="#work">Explore mission files ↗</a><a class="btn ghost" href="#contact">Make contact</a><a class="btn ghost" href="assets/documents/Aqib_Habib_Resume_2026.pdf">Download CV ↓</a></div></div><aside class="dossier-id" aria-label="Engineer profile"><div class="file-label"><span>Engineering division</span><span>007</span></div><div class="flight-emblem" aria-hidden="true"><svg viewBox="0 0 300 220" fill="none"><circle cx="150" cy="110" r="84" stroke="currentColor" opacity=".25"/><circle cx="150" cy="110" r="65" stroke="currentColor" opacity=".15"/><path d="M150 17v30m0 126v30M47 110h30m146 0h30" stroke="currentColor" opacity=".5"/><path d="m150 49 22 61 61 40-69-13-14 34-14-34-69 13 61-40z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity=".07"/><path d="M150 49v122m-22-61 22 14 22-14M67 150l83-26 83 26" stroke="currentColor" opacity=".55"/><circle cx="150" cy="124" r="4" fill="currentColor"/></svg><span>FLIGHT SYSTEMS / 007</span></div><div class="id-bottom"><span>Specialisation</span><strong>Flight. Form. Function.</strong><span>Aircraft design &amp; certification<br>Flight dynamics &amp; autonomous systems</span></div></aside></div><div class="access-bar"><span><b>ACCESS GRANTED</b> / Portfolio archive</span><span>BASE: MUNICH, DE</span><span>SCROLL TO EXPLORE ↓</span></div></div></section>
-<!-- ===================== WORK ===================== -->
+<section aria-label="Introduction" class="sky">
+<img alt="" fetchpriority="high" src="assets/images/alpine.png"/>
+<div class="frame intro">
+<div class="position">Aerospace Engineer</div>
+<h1>Aqib Habib<span>.</span></h1>
+<p>I work on aircraft design and certification, build prototypes and develop flight controls.</p>
+<div class="actions">
+<a href="#work">View Projects <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M12 3v18m-7-7 7 7 7-7"></path></svg></a>
+<a download="" href="assets/documents/Aqib_Habib_Resume_2026.pdf"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg>Download CV</a>
+</div>
+</div>
+<div class="frame instruments">
+<span><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"></path></svg> Munich, DE <time id="local"></time></span>
+<a href="#work">Scroll To Explore <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M12 2v20m-6-6 6 6 6-6"></path></svg></a>
+</div>
+</section>
 <section id="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Selected Projects</span>
-        <h2>Selected mission files.</h2>
-        <p>Aircraft, autonomous systems and engineering research. Explore the brief, the approach and the results.</p>
-      </div>
-      <div class="tag">PROJECT ARCHIVE / 2019–2026</div>
-    </div>
+<div class="wrap">
+<div class="sec-head reveal">
+<div>
+<span class="eyebrow">01 / Engineering</span>
+<h2>Selected Projects</h2>
+</div>
+<div class="layouts"><button aria-label="Grid View" aria-pressed="true"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg></button><button aria-label="List View" aria-pressed="false"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M3 5h18M3 12h18M3 19h18"></path></svg></button></div>
+</div><div aria-label="Filter projects" class="filters" role="group"><button aria-pressed="true">All Projects</button><button aria-pressed="false">Flight Controls</button><button aria-pressed="false">Aircraft Design</button><button aria-pressed="false">Vehicles</button></div>
+<div class="work-grid"><article class="card reveal" data-groups="1 2"><div class="thumb"><img alt="Concept render of AREA intermeshing-rotor drone" decoding="async" height="1152" loading="lazy" src="assets/images/area.png" width="2048"/><span class="mission-number">01 / 07</span></div><div class="card-body"><div class="kicker"><span>Research · Flight Mechanics</span><span class="yr">2026</span></div><h3>AREA Intermeshing-Rotor Drone</h3><p>I modelled how two intermeshing rotors interact, compared three flight controllers and checked the simulation against flight-test data.</p><div class="stack"><b>MATLAB / Simulink</b><b>Rotor Dynamics</b><b>Flight Control</b></div><div class="card-links"><a aria-label="View Project — AREA Intermeshing-Rotor Drone" class="detail-link" href="projects/area-drone.html">View Project →</a></div></div></article>
+<article class="card reveal" data-groups="1">
+<div class="thumb"><img alt="Concept render of Quadrotor fault detection" decoding="async" height="1152" loading="lazy" src="assets/images/fault-detection.png" width="2048"/><span class="mission-number">02 / 07</span></div>
+<div class="card-body">
+<div class="kicker"><span>Research · Fault Detection And Isolation</span><span class="yr">2025–26</span></div>
+<h3>Quadrotor Fault Detection</h3>
+<p>I compared four observers to see how quickly each detected a partial or complete loss of motor effectiveness in simulation.</p>
+<div class="stack"><b>Luenberger</b><b>Thau</b><b>EKF</b><b>UKF</b><b>Simulink</b><b>Multirotor</b></div>
+<div class="card-links">
+<a aria-label="View Project — Quadrotor Fault Detection" class="detail-link" href="projects/actuator-fault-detection.html">View Project →</a>
+<a class="muted" href="assets/documents/semester-thesis-actuator-failure-detection-strategies-for-a-quadrotor_UAV.pdf" rel="noopener" target="_blank">Thesis PDF</a>
+</div>
+</div>
+</article>
+<article class="card reveal" data-groups="1">
+<div class="thumb"><img alt="Concept render of Multirotor autonomy" decoding="async" height="1152" loading="lazy" src="assets/images/autonomy.png" width="2048"/><span class="mission-number">03 / 07</span></div>
+<div class="card-body">
+<div class="kicker"><span>Autonomy · ROS 2</span><span class="yr">2025–26</span></div>
+<h3>Multirotor Autonomy</h3>
+<p>Our simulated quadrotor explored an underground environment, mapped it and located lanterns before returning autonomously.</p>
+<div class="stack"><b>ROS 2</b><b>C++</b><b>Geometric Control</b><b>EKF</b><b>Minimum Snap</b></div>
+<div class="card-links">
+<a aria-label="View Project — Multirotor Autonomy" class="detail-link" href="projects/multirotor-autonomy.html">View Project →</a>
+<a class="muted" href="https://github.com/Aqib-Habib/visual-navigation-for-autonomous-uav" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"></path></svg>
+       Repository
+      </a>
+<a class="muted" href="projects/multirotor-autonomy.html#approach">Architecture</a>
+</div>
+</div>
+</article>
+<article class="card reveal" data-groups="1">
+<div class="thumb"><img alt="Concept render of Isar Falke octacopter" decoding="async" height="1152" loading="lazy" src="assets/images/octacopter.png" width="2048"/><span class="mission-number">04 / 07</span></div>
+<div class="card-body">
+<div class="kicker"><span>Flight Test · Safety</span><span class="yr">2024–25</span></div>
+<h3>Isar Falke Octacopter</h3>
+<p>I worked on flight testing and control for HORYZN’s eight-rotor emergency response aircraft in the GoAERO Challenge.</p>
+<div class="stack"><b>Control Allocation</b><b>MATLAB UAV Capabilities</b><b>Safety Analysis</b></div>
+<div class="card-links">
+<a aria-label="View Project — Isar Falke Octacopter" class="detail-link" href="projects/manned-octacopter.html">View Project →</a>
+<a class="muted" href="https://www.ed.tum.de/en/ed/news-single-view-start/article/horyzn-secures-global-victory-in-goaero-mission/" rel="noopener" target="_blank">Project Highlights</a>
+<a class="muted" href="https://horyzn.org/" rel="noopener" target="_blank">Team</a>
+</div>
+</div>
+</article>
+<article class="card reveal" data-groups="2">
+<div class="thumb"><img alt="Concept render of Aircraft structures" decoding="async" height="1152" loading="lazy" src="assets/images/fighter.png" width="2048"/><span class="mission-number">05 / 07</span></div>
+<div class="card-body">
+<div class="kicker"><span>Structures · FEA</span><span class="yr">2023–24</span></div>
+<h3>Aircraft Structures</h3>
+<p>At Turkish Aerospace, I took structural components from CAD and finite element analysis through drawings and production support.</p>
+<div class="stack"><b>CATIA V5</b><b>ANSYS Mechanical</b><b>GD&amp;T</b><b>Composites</b></div>
+<div class="card-links">
+<a aria-label="View Project — Aircraft Structures" class="detail-link" href="projects/fighter-aircraft-demonstrator.html">View Project →</a>
+<a class="muted" href="https://www.tusas.com/en/products/aircraft/indigenous-development/tf" rel="noopener" target="_blank">Turkish Aerospace Industries</a>
+<a class="muted" href="https://www.linkedin.com/feed/update/urn:li:activity:7308035877044121600/" rel="noopener" target="_blank">Video</a>
+</div>
+</div>
+</article>
+<article class="card reveal" data-groups="2">
+<div class="thumb"><img alt="Concept render of Hybrid eVTOL aircraft" decoding="async" height="1152" loading="lazy" src="assets/images/evtol.png" width="2048"/><span class="mission-number">06 / 07</span></div>
+<div class="card-body">
+<div class="kicker"><span>Airframe · CFRP</span><span class="yr">2021–22</span></div>
+<h3>Hybrid eVTOL Aircraft</h3>
+<p>Our team designed and built a carbon-fibre UAV that takes off vertically and transitions to fixed-wing cruise.</p>
+<div class="stack"><b>SolidWorks</b><b>ANSYS FEA</b><b>CFRP</b><b>Pixhawk / ArduPilot</b></div>
+<div class="card-links">
+<a aria-label="View Project — Hybrid eVTOL Aircraft" class="detail-link" href="projects/evtol-uavs.html">View Project →</a>
+<a class="muted" href="https://github.com/Aqib-Habib/Buraaq_eVTOL_UAV" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"></path></svg>
+       Repository
+      </a>
+<a class="muted" href="https://www.behance.net/gallery/138234119/Fixed-Wing-eVTOL-UAV" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><path d="M22 7h-7V5h7v2zm-1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H13.96c.13 3.211 3.483 3.312 4.588 2.029h1.726zm-7.07-4h4.738c-.099-1.598-1.184-2.155-2.356-2.155-1.265 0-1.967.659-2.382 2.155zM5.736 16.97c1.5 0 2.464-.673 2.464-2.058 0-1.422-.834-1.962-2.482-1.962H3.5v4.02h2.236zm-.18-5.77c1.4 0 2.296-.612 2.296-1.86 0-1.252-.93-1.71-2.314-1.71H3.5v3.57h2.056zM1 5.5h5.297c2.94 0 4.703 1.045 4.703 3.33 0 1.395-.668 2.337-1.96 2.86 1.65.45 2.5 1.67 2.5 3.36C11.54 17.79 9.39 19 6.49 19H1V5.5z"></path></svg>
+       4+1 eVTOL</a>
+<a class="muted" href="https://www.behance.net/gallery/203583655/Tilt-WingTilt-Rotor-eVTOL-UAV" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 24 24" width="16"><path d="M22 7h-7V5h7v2zm-1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H13.96c.13 3.211 3.483 3.312 4.588 2.029h1.726zm-7.07-4h4.738c-.099-1.598-1.184-2.155-2.356-2.155-1.265 0-1.967.659-2.382 2.155zM5.736 16.97c1.5 0 2.464-.673 2.464-2.058 0-1.422-.834-1.962-2.482-1.962H3.5v4.02h2.236zm-.18-5.77c1.4 0 2.296-.612 2.296-1.86 0-1.252-.93-1.71-2.314-1.71H3.5v3.57h2.056zM1 5.5h5.297c2.94 0 4.703 1.045 4.703 3.33 0 1.395-.668 2.337-1.96 2.86 1.65.45 2.5 1.67 2.5 3.36C11.54 17.79 9.39 19 6.49 19H1V5.5z"></path></svg>
+       Tilt-Rotor eVTOL</a>
+</div>
+</div>
+</article>
+<article class="card reveal" data-groups="3">
+<div class="thumb"><img alt="Concept render of BAJA SAE off-road vehicle" decoding="async" height="1152" loading="lazy" src="assets/images/baja.png" width="2048"/><span class="mission-number">07 / 07</span></div>
+<div class="card-body">
+<div class="kicker"><span>Competition · Vehicle Design</span><span class="yr">2019–22</span></div>
+<h3>BAJA SAE Off-Road Vehicle</h3>
+<p>I led Team Markhor’s 60 members through design, manufacturing, testing and competition in Arizona.</p>
+<div class="stack"><b>Chassis</b><b>Suspension</b><b>Powertrain</b><b>GD&amp;T</b><b>Manufacturing</b><b>Team Leadership</b></div>
+<div class="card-links">
+<a aria-label="View Project — BAJA SAE Off-Road Vehicle" class="detail-link" href="projects/baja-sae.html">View Project →</a>
+<a class="muted" href="https://www.behance.net/gallery/203593035/Team-Markhor-BAJA-SAE">Project Highlights</a>
 
-    <div class="work-grid"><article class="card reveal"><div class="thumb"><img src="assets/images/area.png" alt="Rendering of the AREA intermeshing-rotor research drone" width="2048" height="1152" loading="lazy"><span class="mission-number">FILE 01 / MASTER’S THESIS</span></div><div class="card-body"><div class="kicker"><span>Research · Flight mechanics</span><span class="yr">2026</span></div><h3>AREA Intermeshing-Rotor Drone</h3><p>Development and validation of a nonlinear flight mechanics model for the AREA intermeshing-rotor drone. Six-degree-of-freedom dynamics, blade-element aerodynamics, coupled rotor inflow, periodic trim and PID, SCAS and LQR flight-control comparison in MATLAB and Simulink.</p><div class="stack"><b>MATLAB / Simulink</b><b>Rotor dynamics</b><b>Flight control</b></div><div class="card-links"><a class="detail-link" href="projects/area-drone.html">Open mission file →</a></div></div></article>
-
-      <!-- 1: FDI -->
-      <article class="card reveal">
-        <div class="thumb"><img src="assets/images/fault-detection.png" alt="Concept rendering for quadrotor fault-detection research" width="2048" height="1152" loading="lazy"><span class="mission-number">FILE 02</span></div>
-        <div class="card-body">
-          <div class="kicker"><span>Research · Fault Detection and Isolation</span><span class="yr">2025–26</span></div>
-          <h3>Observer-based Actuator Fault Detection</h3>
-          <p>Model-based fault detection &amp; diagnosis for a quadrotor across nominal, faulty and uncertain conditions. Four observer schemes generate residuals from analytical redundancy between measured and estimated states; partial and total loss-of-effectiveness faults are caught with high sensitivity and low false-alarm rate.</p>
-          <div class="stack"><b>Luenberger</b><b>Thau</b><b>EKF</b><b>UKF</b><b>Simulink</b><b>Multirotor</b></div>
-          <div class="card-links">
-            <a class="detail-link" href="projects/actuator-fault-detection.html">More Details →</a>
-            <a class="muted" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=S0-50WsAAAAJ&citation_for_view=S0-50WsAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"/><path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"/><path d="M21 10.5v5h2v-6.1l-2 1.1z"/></svg>
-              Paper
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 2: ROS2 autonomy -->
-      <article class="card reveal">
-        <div class="thumb"><img src="assets/images/autonomy.png" alt="Concept rendering for multirotor autonomy in a subterranean environment" width="2048" height="1152" loading="lazy"><span class="mission-number">FILE 03</span></div>
-        <div class="card-body">
-          <div class="kicker"><span>Autonomy · ROS 2</span><span class="yr">2025–26</span></div>
-          <h3>Full Autonomy Stack for a Multirotor</h3>
-          <p>End-to-end autonomous flight for a ROS 2 – Unity quadrotor: a geometric tracking controller, minimum-snap trajectory planning, camera-calibration workflow, EKF state estimation and a mission-level state machine for subterranean exploration — from waypoint generation to closed-loop control.</p>
-          <div class="stack"><b>ROS 2</b><b>C++</b><b>Geometric control</b><b>EKF</b><b>Min-snap</b></div>
-          <div class="card-links">
-            <a class="detail-link" href="projects/multirotor-autonomy.html">More Details →</a>
-            <a class="muted" href="https://github.com/Aqib-Habib/visual-navigation-for-autonomous-uav" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
-              Repository
-            </a>
-            <a class="muted" href="https://drive.google.com/file/d/12sZeapvykAOAltczyK6GIHg2sd_26Q_Q/view?usp=drive_link" target="_blank" rel="noopener"> Video </a>
-          </div>
-        </div>
-      </article>
-
-<!-- 3: HORYZN -->
-      <article class="card reveal">
-        <div class="thumb"><img src="assets/images/octacopter.png" alt="Concept rendering for an experimental rescue octacopter" width="2048" height="1152" loading="lazy"><span class="mission-number">FILE 04</span></div>
-        <div class="card-body">
-          <div class="kicker"><span>Flight test · Safety</span><span class="yr">2024–25</span></div>
-          <h3>Manned Octacopter — GoAero Safety Challenge</h3>
-          <p>Coordinated safety-critical control-system development for a manned octacopter in a global competition: robust control strategies for emergency-response mission profiles, with control-allocation algorithms developed and validated in the MATLAB UAV Capabilities.</p>
-          <div class="stack"><b>Control allocation</b><b>MATLAB UAV Capabilities</b><b>Safety analysis</b></div>
-          <div class="card-links">
-            <a class="detail-link" href="projects/manned-octacopter.html">More Details →</a>
-            <a class="muted" href="https://www.ed.tum.de/en/ed/news-single-view-start/article/horyzn-secures-global-victory-in-goaero-mission/" target="_blank" rel="noopener">Project Highlights</a>
-            <a class="muted" href="https://horyzn.org/" target="_blank" rel="noopener">Team</a>
-          </div>
-        </div>
-      </article>
-
-
-
-      <!-- 4: Structures -->
-      <article class="card reveal">
-        <div class="thumb"><img src="assets/images/fighter.png" alt="Concept rendering for a fighter aircraft demonstrator" width="2048" height="1152" loading="lazy"><span class="mission-number">FILE 05</span></div>
-        <div class="card-body">
-          <div class="kicker"><span>Structures · FEA</span><span class="yr">2023–24</span></div>
-          <h3>Fighter Aircraft Demonstrator</h3>
-          <p>Structural design of aircraft components for a high-performance demonstrator at Turkish Aerospace Industries — CATIA V5 modelling, GD&amp;T drawings and ANSYS Mechanical analysis supporting design verification and manufacturing.</p>
-          <div class="stack"><b>CATIA V5</b><b>ANSYS Mechanical</b><b>GD&amp;T</b><b>Composites</b></div>
-          <div class="card-links">
-            <a class="detail-link" href="projects/fighter-aircraft-demonstrator.html">More Details →</a>
-            <a class="muted" href="https://www.tusas.com/en/products/aircraft/indigenous-development/tf" target="_blank" rel="noopener">Turkish Aerospace Industries</a>
-            <a class="muted" href="https://www.linkedin.com/feed/update/urn:li:activity:7308035877044121600/" target="_blank" rel="noopener">Video</a>
-          </div>
-        </div>
-      </article>
-
-
-<!-- 5: eVTOL airframe -->
-      <article class="card reveal">
-        <div class="thumb"><img src="assets/images/evtol.png" alt="Concept rendering for a hybrid VTOL UAV" width="2048" height="1152" loading="lazy"><span class="mission-number">FILE 06</span></div>
-        <div class="card-body">
-          <div class="kicker"><span>Airframe · CFRP</span><span class="yr">2021–22</span></div>
-          <h3>eVTOL UAVs</h3>
-          <p>Designed, analysed and built carbon-fibre eVTOL airframes — tilt-wing/tilt-rotor and fixed-wing — in SolidWorks with ANSYS FEA, additive manufacturing and Pixhawk/ArduPilot flight control, taken from concept through to flying prototype.</p>
-          <div class="stack"><b>SolidWorks</b><b>ANSYS FEA</b><b>CFRP</b><b>Pixhawk/ArduPilot</b></div>
-          <div class="card-links">
-            <a class="detail-link" href="projects/evtol-uavs.html">More Details →</a>
-            <a class="muted" href="https://github.com/Aqib-Habib/Buraaq_eVTOL_UAV" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
-              Repository
-            </a>
-            <a class="muted" href="https://www.behance.net/gallery/138234119/Fixed-Wing-eVTOL-UAV" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm-1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H13.96c.13 3.211 3.483 3.312 4.588 2.029h1.726zm-7.07-4h4.738c-.099-1.598-1.184-2.155-2.356-2.155-1.265 0-1.967.659-2.382 2.155zM5.736 16.97c1.5 0 2.464-.673 2.464-2.058 0-1.422-.834-1.962-2.482-1.962H3.5v4.02h2.236zm-.18-5.77c1.4 0 2.296-.612 2.296-1.86 0-1.252-.93-1.71-2.314-1.71H3.5v3.57h2.056zM1 5.5h5.297c2.94 0 4.703 1.045 4.703 3.33 0 1.395-.668 2.337-1.96 2.86 1.65.45 2.5 1.67 2.5 3.36C11.54 17.79 9.39 19 6.49 19H1V5.5z"/></svg>
-              4+1 eVTOL</a>
-            <a class="muted" href="https://www.behance.net/gallery/203583655/Tilt-WingTilt-Rotor-eVTOL-UAV" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm-1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H13.96c.13 3.211 3.483 3.312 4.588 2.029h1.726zm-7.07-4h4.738c-.099-1.598-1.184-2.155-2.356-2.155-1.265 0-1.967.659-2.382 2.155zM5.736 16.97c1.5 0 2.464-.673 2.464-2.058 0-1.422-.834-1.962-2.482-1.962H3.5v4.02h2.236zm-.18-5.77c1.4 0 2.296-.612 2.296-1.86 0-1.252-.93-1.71-2.314-1.71H3.5v3.57h2.056zM1 5.5h5.297c2.94 0 4.703 1.045 4.703 3.33 0 1.395-.668 2.337-1.96 2.86 1.65.45 2.5 1.67 2.5 3.36C11.54 17.79 9.39 19 6.49 19H1V5.5z"/></svg>
-              tilt-rotor eVTOL</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- 6: Baja SAE -->
-      <article class="card reveal">
-        <div class="thumb"><img src="assets/images/baja.png" alt="Concept rendering for a BAJA SAE off-road vehicle" width="2048" height="1152" loading="lazy"><span class="mission-number">FILE 07</span></div>
-        <div class="card-body">
-          <div class="kicker"><span>Competition · Vehicle Design</span><span class="yr">2019–22</span></div>
-          <h3>BAJA SAE Off-Road Vehicle</h3>
-          <p>Led a 60-member multidisciplinary team in an international student vehicle competition. Coordinated chassis, suspension and powertrain development, produced engineering drawings with GD&amp;T, supported fabrication and manufacturing, and contributed to 4th place in the BAJA SAE Arizona Global Sales Presentation and 2nd place overall at the National Piston Cup Challenge.</p>
-          <div class="stack"><b>Chassis</b><b>Suspension</b><b>Powertrain</b><b>GD&amp;T</b><b>Manufacturing</b><b>Team Leadership</b></div>
-          <div class="card-links">
-            <a class="detail-link" href="projects/baja-sae.html">More Details →</a>
-            <a class="muted" href="https://www.behance.net/gallery/203593035/Team-Markhor-BAJA-SAE">Project Highlights</a>
-            <a class="muted" href="https://www.facebook.com/bajaracingnust">Team</a>
-
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- ===================== RESEARCH ===================== -->
+</div>
+</div>
+</article>
+</div>
+</div>
+</section><aside class="profile frame"><div><span class="eyebrow">Munich, Germany</span><h2>Aircraft Design &amp; Certification</h2><p>I work at Aircraft Design Certification GmbH on aircraft and component design under EASA Part 21J and CS-23. In December 2026, I completed my MSc in Aerospace Engineering at the Technical University of Munich.</p></div><div><a href="my-story.html">Read My Story ↗</a><a href="#references-grid">Meet My References ↓</a></div></aside>
 <section id="research">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Research</span>
-        <h2>Research intelligence.</h2>
-        <p>From nonlinear rotorcraft simulation and flight-control comparison to actuator fault detection and hybrid VTOL development.</p>
-      </div>
-      <div class="tag">FAULT TOLERANCE · FLIGHT CONTROL · eVTOL</div>
-    </div>
-
-    <div class="research"><div class="pub reveal"><span class="status">Master’s Thesis · December 2026</span><h3>Development and Validation of a Nonlinear Flight Mechanics Model of the AREA Intermeshing Rotor Drone</h3><div class="authors">Aqib Habib · Technical University of Munich<br><span class="supervisor">Supervisor: Hazar Ongun</span></div><p>Development and validation of a nonlinear flight mechanics model for the AREA intermeshing-rotor drone. Six-degree-of-freedom dynamics, blade-element aerodynamics, coupled rotor inflow, periodic trim and PID, SCAS and LQR flight-control comparison in MATLAB and Simulink.</p><div class="card-links"><a href="projects/area-drone.html">Explore research →</a></div></div>
-
-
-      <div class="pub reveal">
-        <span class="status semester"><span class="status-dot"></span>Semester Thesis</span>
-        <h3>Actuator Failure Detection Strategies for a Quadrotor UAV</h3>
-        <div class="authors">A. Habib · Z. Mbikayi · Technical University of Munich</div>
-        <div class="venue">→ Semester Thesis · March 2026 </div>
-        <p>Luenberger, Thau, EKF and UKF observers are evaluated as residual generators for partial and complete actuator loss-of-effectiveness. The study characterises detection sensitivity, modelling complexity and robustness against parameter uncertainty.</p>
-        <div class="card-links">
-          <a href="assets/documents/semester-thesis-actuator-failure-detection-strategies-for-a-quadrotor_UAV.pdf" target="_blank" rel="noopener">
-            Read Thesis →
-          </a>
-          <a href="https://www.researchgate.net/publication/403650654_Actuator_Failure_Detection_Strategies_for_a_Quadrotor_UAV" target="_blank" rel="noopener">
-            ResearchGate →
-          </a>
-        </div>
-      </div>
-
-      <div class="pub reveal">
-        <span class="status bachelor"><span class="status-dot"></span>Bachelor’s Thesis</span>
-        <h3>Design and Manufacturing of Hybrid Vertical Takeoff and Landing (VTOL) UAV</h3>
-        <div class="authors">A. Habib · M. S. Azam · S. B. Khalid · U. Shahid</div>
-        <div class="venue">→ B.E. Mechanical Engineering · NUST · June 2022 </div>
-        <p>Conceptual, preliminary and detailed design of an autonomous hybrid VTOL UAV, combining runway-independent vertical flight with the range and endurance of a fixed-wing aircraft. The project covered aerodynamic design, structures, propulsion, manufacturing and flight-control integration.</p>
-        <div class="card-links">
-          <a href="assets/documents/bachelors-thesis-hybrid-vtol-uav.pdf" target="_blank">
-            Read Thesis →
-          </a>
-          <a href="https://www.researchgate.net/publication/374294529_Design_and_Manufacturing_of_Hybrid_Vertical_Takeoff_and_Landing_VTOL_UAV" target="_blank" rel="noopener">
-            ResearchGate →
-          </a>
-        </div>
-      </div>
-    </div>
-<!--
-    <div class="research-methods reveal">
-      <h3>Observer strategies evaluated in the semester thesis</h3>
-      <ul class="obs-list reveal">
-        <li><span class="badge">Luenberger</span><div><h4>Linear observer baseline</h4><span>Fast, simple residual generation around a trim point — the reference for sensitivity comparisons.</span></div></li>
-        <li><span class="badge">Thau</span><div><h4>Nonlinear observer</h4><span>Stability guarantees for the nonlinear quadrotor model under Lipschitz conditions.</span></div></li>
-        <li><span class="badge blue">EKF</span><div><h4>Extended Kalman filter</h4><span>Stochastic residuals with noise-aware thresholds for realistic measurement conditions.</span></div></li>
-        <li><span class="badge amber">UKF</span><div><h4>Unscented Kalman filter</h4><span>Better handling of strong nonlinearity during aggressive fault transients.</span></div></li>
-      </ul>
-    </div> -->
-  </div>
+<div class="wrap">
+<div class="sec-head reveal">
+<div>
+<span class="eyebrow">02 / Research</span>
+<h2>Research &amp; Theses</h2>
+</div>
+</div>
+<div class="research"><div class="pub reveal"><div class="paper-no">01</div><span class="status">Master’s Thesis · Dec 2026</span><h3>Development and Validation of a Nonlinear Flight Mechanics Model of the AREA Intermeshing Rotor Drone</h3><div class="authors">Aqib Habib · Technical University of Munich<br/><span class="supervisor">Supervisor: Hazar Ongun</span></div><p>How closely can a nonlinear model reproduce the behaviour of the AREA drone? I compared simulated rotor power, pitch and control inputs with flight-test measurements.</p><div class="card-links"><a href="projects/area-drone.html">Explore Research →</a></div></div>
+<div class="pub reveal"><div class="paper-no">02</div>
+<span class="status semester">Semester Thesis · Mar 2026</span>
+<h3>Actuator Failure Detection Strategies for a Quadrotor UAV</h3>
+<div class="authors">A. Habib · Z. Mbikayi · Technical University of Munich</div>
+<p>I tested Luenberger, Thau, EKF and UKF observers against the same simulated faults, then examined how parameter uncertainty affected detection.</p>
+<div class="card-links"><a href="projects/actuator-fault-detection.html">View Study →</a>
+<a href="assets/documents/semester-thesis-actuator-failure-detection-strategies-for-a-quadrotor_UAV.pdf" rel="noopener" target="_blank">
+      Read Thesis →
+     </a>
+<a href="https://www.researchgate.net/publication/403650654_Actuator_Failure_Detection_Strategies_for_a_Quadrotor_UAV" rel="noopener" target="_blank">
+      ResearchGate →
+     </a>
+</div>
+</div>
+<div class="pub reveal"><div class="paper-no">03</div>
+<span class="status bachelor">Bachelor’s Thesis · Jun 2022</span>
+<h3>Design and Manufacturing of Hybrid Vertical Takeoff and Landing (VTOL) UAV</h3>
+<div class="authors">A. Habib · M. S. Azam · S. B. Khalid · U. Shahid</div>
+<p>We combined vertical lift with fixed-wing cruise and tested the transition in flight. The thesis documents our aerodynamic design, structural analysis and manufacturing process.</p>
+<div class="card-links"><a href="projects/evtol-uavs.html">View Study →</a>
+<a href="assets/documents/bachelors-thesis-hybrid-vtol-uav.pdf" target="_blank">
+      Read Thesis →
+     </a>
+<a href="https://www.researchgate.net/publication/374294529_Design_and_Manufacturing_of_Hybrid_Vertical_Takeoff_and_Landing_VTOL_UAV" rel="noopener" target="_blank">
+      ResearchGate →
+     </a>
+</div>
+</div>
+</div>
+</div>
 </section>
-
-<!-- ===================== EXPERIENCE ===================== -->
 <section id="experience">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Experience</span>
-        <h2>Service record.</h2>
-        <p>Organized into industry roles, research work and competitive engineering teams.</p>
-      </div>
-      <!-- <div class="tag">INDUSTRY · RESEARCH · TEAMS</div> -->
-    </div>
+<div class="wrap">
+<div class="sec-head reveal">
+<div>
+<span class="eyebrow">03 / Career</span>
+<h2>Experience</h2>
+</div>
+</div><nav aria-label="Career sections" class="career-links"><a href="#education">Education ↓</a><a href="#achievements">Awards ↓</a><a href="#skills">Skills ↓</a><a href="#references-grid">References ↓</a></nav>
+<div class="exp-groups">
+<div class="exp-group professional reveal">
+<h3>Industry</h3>
+<div class="timeline"><details class="position-row" open=""><summary><span class="tl-when"><span class="now">Oct 2026 — Present</span><br/> Germany</span><span><span class="role">Aircraft Design and Certification Engineer</span><strong>Aircraft Design Certification GmbH</strong></span></summary><div class="position-body"><ul><li>Aircraft design and certification work within EASA Part 21J and CS-23 frameworks.</li><li>Aircraft and component design using SolidWorks.</li><li>Engineering analysis using OpenFOAM and Femap.</li></ul><div class="evidence-links"><a class="evidence-link" href="https://www.aircraftdc.de/en/" rel="noopener" target="_blank">Company ↗</a></div></div></details>
+<details class="position-row"><summary><span class="tl-when">Oct 2025 — Jul 2026<br/> Munich, DE</span><span><span class="role">Working Student · Production &amp; Quality</span><strong>Bruker Biosensors</strong></span></summary><div class="position-body"><ul>
+<li>Supported assembly, testing, quality assurance and verification of precision biosensor machines.</li>
+<li>Documented production and performance data to support quality control, traceability and process evaluation.</li>
+<li>Monitored process and quality-control steps contributing to product reliability and repeatable production workflows.</li>
+</ul><div class="evidence-links">
+<a class="evidence-link" href="https://www.bruker.com/en/products-and-solutions/biosensors-for-molecular-interactions.html" rel="noopener" target="_blank">Company</a>
+</div></div></details>
+<details class="position-row"><summary><span class="tl-when">Sep 2024 — Jun 2025<br/> Munich, DE</span><span><span class="role">Working Student · Mechanical Design &amp; Prototyping</span><strong>Microbubbles GmbH</strong></span></summary><div class="position-body"><ul>
+<li>Developed mechanical and aerodynamic assemblies in SolidWorks for prototype microplastic-separation systems.</li>
+<li>Fabricated and iterated prototype components using SLA additive manufacturing, milling and laser cutting.</li>
+<li>Built Python and VBA tools to automate analysis, accelerate design iteration and support experimental documentation.</li>
+</ul><div class="evidence-links">
+<a class="evidence-link" href="https://microbubbles.org/en/startseite-english/" rel="noopener" target="_blank">Company</a>
+<a class="evidence-link" href="assets/documents/microbubbles-experience-letter.png" target="_blank">Experience Letter</a>
+</div></div></details>
+<details class="position-row"><summary><span class="tl-when">Jan 2023 — May 2024<br/> Ankara, TR</span><span><span class="role">Structural Design Engineer</span><strong>Turkish Aerospace Industries</strong></span></summary><div class="position-body"><ul>
+<li>Designed aircraft structural components for vertical stabilizer and wing structures using CATIA V5 and ANSYS.</li>
+<li>Produced detailed engineering drawings and GD&amp;T documentation supporting design release and manufacturing.</li>
+<li>Supported manufacturing, prototyping and assembly activities involving composites, additive manufacturing and laser cutting.</li>
+</ul><div class="evidence-links">
+<a class="evidence-link" href="https://www.tusas.com/en" rel="noopener" target="_blank">Company</a>
+<a class="evidence-link" href="assets/documents/turkish-aerospace-experience-letter.pdf" target="_blank">Experience Letter</a>
+</div></div></details>
+</div>
+</div>
+<div class="exp-group student-research reveal">
+<h3>Research &amp; Teams</h3>
+<div class="timeline"><details class="position-row" open=""><summary><span class="tl-when"><span class="now">Thesis · Dec 2026</span><br/> Munich, DE</span><span><span class="role">Research · Master’s Thesis</span><strong>AREA Flight Mechanics · TUM</strong></span></summary><div class="position-body"><ul><li>Developed a nonlinear flight mechanics model of an intermeshing-rotor unmanned helicopter.</li><li>Studied periodic trim, stability, controller response and agreement with flight-test data.</li></ul><div class="evidence-links"><a class="evidence-link" href="projects/area-drone.html">View Research →</a></div></div></details>
+<details class="position-row"><summary><span class="tl-when">Jun 2025 — Mar 2026<br/> Munich, DE</span><span><span class="role">Research · Semester Thesis</span><strong>Institute of Flight System Dynamics, TUM</strong></span></summary><div class="position-body"><ul>
+<li>Investigated observer-based actuator fault detection and diagnosis for quadrotors under uncertainty.</li>
+<li>Implemented Luenberger, Thau, EKF and UKF residual-generation methods using analytical redundancy.</li>
+<li>Evaluated partial and complete actuator loss-of-effectiveness scenarios for detection sensitivity, robustness and false-alarm behaviour.</li>
+</ul><div class="evidence-links">
+<a class="evidence-link" href="https://www.fsd.ed.tum.de/" rel="noopener" target="_blank">Lab</a>
+<a class="evidence-link" href="assets/documents/semester-thesis-actuator-failure-detection-strategies-for-a-quadrotor_UAV.pdf" rel="noopener" target="_blank">Thesis PDF</a>
+</div></div></details>
+<details class="position-row"><summary><span class="tl-when">Nov 2024 — Aug 2025<br/> Munich, DE</span><span><span class="role">Flight Testing &amp; Control</span><strong>HORYZN</strong></span></summary><div class="position-body"><ul>
+<li>Contributed to safety-critical control-system development for a manned octacopter in the GoAERO Safety Challenge.</li>
+<li>Implemented robust control strategies for emergency-response mission profiles with emphasis on stability, performance and safety margins.</li>
+<li>Developed and validated control-allocation algorithms in MATLAB and deployed workflows toward Pixhawk-based flight-control integration.</li>
+</ul><div class="evidence-links">
+<a class="evidence-link" href="https://horyzn.org/" rel="noopener" target="_blank">Team</a>
+<a class="evidence-link" href="https://www.goaeroprize.com/stage-2-winning-teams/horyzn" rel="noopener" target="_blank">Competition</a>
+</div></div></details>
+<details class="position-row"><summary><span class="tl-when">2023 — 2024<br/> Pakistan</span><span><span class="role">Competition Judge · Technical Evaluation</span><strong>IMechE UAS Challenge Pakistan</strong></span></summary><div class="position-body"><ul>
+<li>Served as a technical judge for student UAV teams, evaluating aircraft design, mission readiness, system integration and flight-demonstration quality.</li>
+<li>Reviewed technical presentations, design documentation and prototype execution across aerodynamics, structures, propulsion, controls and manufacturability.</li>
+<li>Provided structured engineering feedback to competing teams and supported fair, criteria-based assessment of UAV concepts.</li>
+<li>Awarded with "Best Judge" Prize</li>
+</ul><div class="evidence-links">
 
-    <div class="exp-groups">
+<a class="evidence-link" href="assets/documents/uas-challenge-pakistan-2022.pdf" target="_blank">UAS 2022</a>
+<a class="evidence-link" href="assets/documents/uas-challenge-pakistan-2023.pdf" target="_blank">UAS 2023</a>
+</div></div></details>
+<details class="position-row"><summary><span class="tl-when">Aug 2019 — Sep 2022<br/> Arizona, US / Pakistan</span><span><span class="role">Team Captain · BAJA SAE NUST</span><strong>Team Markhor</strong></span></summary><div class="position-body"><ul>
+<li>Led a 60-member multidisciplinary student team through design, manufacturing, testing and international competition execution.</li>
+<li>Coordinated chassis, suspension and powertrain development, including CAD models, GD&amp;T drawings and MATLAB/Simulink performance simulations.</li>
+<li>Supported manufacturing and assembly using CNC milling, lathe, laser cutting and welding, contributing to 4th place at BAJA SAE Arizona Global Sales Presentation and 2nd overall at the National Piston Cup Challenge.</li>
+</ul><div class="evidence-links">
 
-      <!-- Professional Experience -->
-      <div class="exp-group professional reveal">
-        <div class="exp-group-head">
-          <div class="exp-group-title">
-            <span class="exp-group-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
-            </span>
-            <div>
-              <h3>Professional Experience</h3>
-              <p>Industry roles in aerospace structures, mechanical design, prototyping, production support and quality documentation.</p>
-            </div>
-          </div>
-          <div class="exp-group-tag">Industry roles</div>
-        </div>
-
-        <div class="timeline"><div class="tl-item reveal"><div class="tl-when"><span class="now">Oct 2026 — Present</span><br>Germany</div><div class="tl-where"><div class="role">Aircraft Design and Certification Engineer</div><h3>Aircraft Design Certification GmbH</h3><ul><li>Aircraft design and certification work within EASA Part 21J and CS-23 frameworks.</li><li>Aircraft and component design using SolidWorks.</li><li>Engineering analysis using OpenFOAM and Femap.</li></ul><div class="evidence-links"><a class="evidence-link" href="https://www.aircraftdc.de/en/" target="_blank" rel="noopener">Company ↗</a></div></div></div>
-          <div class="tl-item reveal">
-            <div class="tl-when">Oct 2025 — Jul 2026<br>Munich, DE</div>
-            <div class="tl-where">
-              <div class="role">Working Student · Production &amp; Quality</div>
-              <h3>Bruker Biosensors</h3>
-              <ul>
-                <li>Supported assembly, testing, quality assurance and verification of precision biosensor machines.</li>
-                <li>Documented production and performance data to support quality control, traceability and process evaluation.</li>
-                <li>Monitored process and quality-control steps contributing to product reliability and repeatable production workflows.</li>
-              </ul>
-              <div class="evidence-links">
-                <a class="evidence-link" href="https://www.dynamic-biosensors.com/dynamic-biosensors/" target="_blank" rel="noopener">Company</a>
-                <span class="evidence-link is-disabled" aria-disabled="true" title="Experience letter not available">Experience Letter unavailable</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-when">Sep 2024 — Jun 2025<br>Munich, DE</div>
-            <div class="tl-where">
-              <div class="role">Working Student · Mechanical Design &amp; Prototyping</div>
-              <h3>Microbubbles GmbH</h3>
-              <ul>
-                <li>Developed mechanical and aerodynamic assemblies in SolidWorks for prototype microplastic-separation systems.</li>
-                <li>Fabricated and iterated prototype components using SLA additive manufacturing, milling and laser cutting.</li>
-                <li>Built Python and VBA tools to automate analysis, accelerate design iteration and support experimental documentation.</li>
-              </ul>
-              <div class="evidence-links">
-                <a class="evidence-link" href="https://microbubbles.org/en/startseite-english/" target="_blank" rel="noopener">Company</a>
-                <a class="evidence-link" href="assets/documents/microbubbles-experience-letter.png" target="_blank">Experience Letter</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-when">Jan 2023 — May 2024<br>Ankara, TR</div>
-            <div class="tl-where">
-              <div class="role">Structural Design Engineer</div>
-              <h3>Turkish Aerospace Industries</h3>
-              <ul>
-                <li>Designed aircraft structural components for vertical stabilizer and wing structures using CATIA V5 and ANSYS.</li>
-                <li>Produced detailed engineering drawings and GD&amp;T documentation supporting design release and manufacturing.</li>
-                <li>Supported manufacturing, prototyping and assembly activities involving composites, additive manufacturing and laser cutting.</li>
-              </ul>
-              <div class="evidence-links">
-                <a class="evidence-link" href="https://www.tusas.com/en" target="_blank" rel="noopener">Company</a>
-                <a class="evidence-link" href="assets/documents/turkish-aerospace-experience-letter.pdf" target="_blank">Experience Letter</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Student Teams + Research -->
-      <div class="exp-group student-research reveal">
-        <div class="exp-group-head">
-          <div class="exp-group-title">
-            <span class="exp-group-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M4 10v5c3 3 13 3 16 0v-5"/><path d="M12 13v8"/></svg>
-            </span>
-            <div>
-              <h3>Student Teams + Research</h3>
-              <p>Academic Research, Student Competitions and Technical Leadership. </p>
-            </div>
-          </div>
-          <div class="exp-group-tag">Research &amp; Leadership</div>
-        </div>
-
-        <div class="timeline"><div class="tl-item reveal"><div class="tl-when"><span class="now">Thesis · Dec 2026</span><br>Munich, DE</div><div class="tl-where"><div class="role">Research · Master’s Thesis</div><h3>AREA Flight Mechanics · TUM</h3><ul><li>Developed a nonlinear flight mechanics model of an intermeshing-rotor unmanned helicopter.</li><li>Studied periodic trim, stability, controller response and agreement with flight-test data.</li></ul><div class="evidence-links"><a class="evidence-link" href="projects/area-drone.html">Research dossier →</a></div></div></div>
-          <div class="tl-item reveal">
-            <div class="tl-when">Jun 2025 — Mar 2026<br>Munich, DE</div>
-            <div class="tl-where">
-              <div class="role">Research · Semester Thesis</div>
-              <h3>Institute of Flight System Dynamics, TUM</h3>
-              <ul>
-                <li>Investigated observer-based actuator fault detection and diagnosis for quadrotors under uncertainty.</li>
-                <li>Implemented Luenberger, Thau, EKF and UKF residual-generation methods using analytical redundancy.</li>
-                <li>Evaluated partial and complete actuator loss-of-effectiveness scenarios for detection sensitivity, robustness and false-alarm behaviour.</li>
-              </ul>
-              <div class="evidence-links">
-                <a class="evidence-link" href="https://www.fsd.ed.tum.de/" target="_blank" rel="noopener">Lab</a>
-                <a class="evidence-link" href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=S0-50WsAAAAJ&citation_for_view=S0-50WsAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener">Semester Thesis</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-when">Nov 2024 — Aug 2025<br>Munich, DE</div>
-            <div class="tl-where">
-              <div class="role">Flight Testing &amp; Control</div>
-              <h3>HORYZN</h3>
-              <ul>
-                <li>Contributed to safety-critical control-system development for a manned octacopter in the GoAero Safety Challenge.</li>
-                <li>Implemented robust control strategies for emergency-response mission profiles with emphasis on stability, performance and safety margins.</li>
-                <li>Developed and validated control-allocation algorithms in MATLAB and deployed workflows toward Pixhawk-based flight-control integration.</li>
-              </ul>
-              <div class="evidence-links">
-                <a class="evidence-link" href="https://horyzn.org/" target="_blank" rel="noopener">Team</a>
-                <a class="evidence-link" href="https://www.goaeroprize.com/stage-2-winning-teams/horyzn" target="_blank" rel="noopener">Competition</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-when">2023 — 2024<br>Pakistan</div>
-            <div class="tl-where">
-              <div class="role">Competition Judge · Technical Evaluation</div>
-              <h3>IMechE UAS Challenge Pakistan</h3>
-              <ul>
-                <li>Served as a technical judge for student UAV teams, evaluating aircraft design, mission readiness, system integration and flight-demonstration quality.</li>
-                <li>Reviewed technical presentations, design documentation and prototype execution across aerodynamics, structures, propulsion, controls and manufacturability.</li>
-                <li>Provided structured engineering feedback to competing teams and supported fair, criteria-based assessment of UAV concepts.</li>
-                <li>Awarded with "Best Judge" Prize</li>
-              </ul>
-              <div class="evidence-links">
-                <a class="evidence-link" href="https://www.facebook.com/UASchallengepakistan/" target="_blank" rel="noopener">Team</a>
-                <!-- <a class="evidence-link" href="assets/documents/imeche-certificate.pdf" target="_blank">Judge Certificate</a> -->
-                <a class="evidence-link" href="assets/documents/uas-challenge-pakistan-2022.pdf" target="_blank">UAS 2022</a>
-                <a class="evidence-link" href="assets/documents/uas-challenge-pakistan-2023.pdf" target="_blank">UAS 2023</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="tl-item reveal">
-            <div class="tl-when">Aug 2019 — Sep 2022<br>Arizona, US / Pakistan</div>
-            <div class="tl-where">
-              <div class="role">Team Captain · BAJA SAE NUST</div>
-              <h3>Team Markhor</h3>
-              <ul>
-                <li>Led a 60-member multidisciplinary student team through design, manufacturing, testing and international competition execution.</li>
-                <li>Coordinated chassis, suspension and powertrain development, including CAD models, GD&amp;T drawings and MATLAB/Simulink performance simulations.</li>
-                <li>Supported manufacturing and assembly using CNC milling, lathe, laser cutting and welding, contributing to 4th place at BAJA SAE Arizona Global Sales Presentation and 2nd overall at the National Piston Cup Challenge.</li>
-              </ul>
-              <div class="evidence-links">
-                <a class="evidence-link" href="https://www.facebook.com/bajaracingnust" target="_blank" rel="noopener">Team</a>
-                <a class="evidence-link" href="https://www.behance.net/gallery/203593035/Team-Markhor-BAJA-SAE" target="_blank" rel="noopener">Project Highlights</a>
-                <a class="evidence-link" href="https://www.bajasae.net/res/EventResults.aspx?competitionid=8d2dd1e0-a0e8-49c5-8aad-832a52154c23&eventkey=PRES#:~:text=Finals-,4,Finals,-4" target="_blank">Global Ranking</a>
-                <a class="evidence-link" href="assets/documents/baja-sae-participation-certificate.pdf" target="_blank">Certificate</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<a class="evidence-link" href="https://www.behance.net/gallery/203593035/Team-Markhor-BAJA-SAE" rel="noopener" target="_blank">Project Highlights</a>
+<a class="evidence-link" href="https://www.bajasae.net/res/EventResults.aspx?competitionid=8d2dd1e0-a0e8-49c5-8aad-832a52154c23&amp;eventkey=PRES" target="_blank">Global Ranking</a>
+<a class="evidence-link" href="assets/documents/baja-sae-participation-certificate.pdf" target="_blank">Certificate</a>
+</div></div></details>
+</div>
+</div>
+</div>
+</div>
 </section>
-
-
-<!-- ===================== EDUCATION ===================== -->
 <section id="education">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Education</span>
-        <h2>Academic credentials.</h2>
-        <p>My academic path combines flight systems, UAV design, mechanical design, mechatronics and computer science.</p>
-      </div>
-      <!-- <div class="tag">TUM · NUST</div> -->
-    </div>
-
-    <div class="education-grid">
-      <article class="edu-card featured reveal">
-        <div class="edu-top">
-          <span class="edu-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></svg>
-          </span>
-          <div>
-            <div class="edu-period">June 2024 — December 2026</div>
-            <h3>Technical University of Munich</h3>
-            <p class="edu-degree">Master of Science · Aerospace Engineering</p>
-          </div>
-        </div>
-        <p class="edu-focus">Graduate studies focused on flight control, UAV autonomy, state estimation, and fault detection for unmanned aerial systems.</p>
-        <div class="edu-badges">
-          <span>German grade: 1.8</span><span>Flight Control</span><span>State Estimation</span><span>Fault Detection</span><span>UAV Systems</span>
-        </div>
-        <ul class="edu-highlights">
-          <li>Thesis research spanning observer-based actuator fault detection and nonlinear flight mechanics modelling of the AREA intermeshing-rotor drone.</li>
-          <li>Completed semester thesis work with a grade of 1.3, comparing Luenberger, Thau, EKF and UKF residual-generation methods under actuator faults and parametric uncertainty.</li>
-          <li>Built a graduate profile spanning control systems, autonomous systems, UAV design, flight dynamics, estimation, and simulation-based validation.</li>
-          <li>Contributed to HORYZN flight testing and control activities, including safety-critical control allocation and mission-oriented control strategies for a manned octacopter platform.</li>
-          <li>Represented HORYZN and student aerospace work at major industry events, including Paris Air Show 2025 and ILA Berlin 2026.</li>
-        </ul>
-      </article>
-
-      <article class="edu-card compact reveal">
-        <div class="edu-top">
-          <span class="edu-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V4a2 2 0 0 1 2-2h12v20H6a2 2 0 0 1-2-2.5z"/><path d="M8 7h6"/><path d="M8 11h8"/></svg>
-          </span>
-          <div>
-            <div class="edu-period">Sep 2018 — Sep 2022</div>
-            <h3>National University of Sciences and Technology (NUST)</h3>
-            <p class="edu-degree">Bachelor of Engineering · Mechanical Engineering</p>
-          </div>
-        </div>
-        <p class="edu-focus">Mechanical engineering foundation with emphasis on aircraft structures, CAD/CAE, manufacturing, mechatronics, and UAV system integration.</p>
-        <div class="edu-badges">
-          <span>CGPA 3.8/4.0</span><span>Top 3%</span><span>Mechanical Design</span><span>Manufacturing</span><span>Robotics and Mechatronics</span><span>UAV Design</span>
-        </div>
-        <ul class="edu-highlights">
-          <li>Graduated in the top 3% of the class with a 3.8/4.0 CGPA.</li>
-          <li>Awarded the Rector’s Gold Medal and recognised for the best undergraduate project/thesis.</li>
-          <li>Designed and manufactured a hybrid eVTOL UAV using carbon-fibre composites and additive manufacturing, with Pixhawk, ArduPilot and Mission Planner integration.</li>
-          <li>Developed a strong engineering base in CAD modelling, structural design, GD&amp;T, prototyping, manufacturing, and system-level UAV design.</li>
-        </ul>
-      </article>
-
-      <article class="edu-card compact reveal">
-        <div class="edu-top">
-          <span class="edu-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
-          </span>
-          <div>
-            <div class="edu-period">Aug 2023 — May 2024</div>
-            <h3>National University of Sciences and Technology (NUST)</h3>
-            <p class="edu-degree">Graduate Study · Mechatronics, Robotics and Automation Engineering</p>
-          </div>
-        </div>
-        <p class="edu-focus">Robotics and automation coursework strengthening the bridge between mechanical systems, control, autonomy and intelligent machines.</p>
-        <div class="edu-badges"><span>SLAM</span><span>Robot Mechanics</span><span>Control</span><span>Artificial Intelligence</span></div>
-      </article>
-
-      <article class="edu-card compact reveal">
-        <div class="edu-top">
-          <span class="edu-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-          </span>
-          <div>
-            <div class="edu-period">Sep 2018 — Jun 2022</div>
-            <h3>National University of Sciences and Technology (NUST)</h3>
-            <p class="edu-degree">Minor · Computer Science</p>
-          </div>
-        </div>
-        <p class="edu-focus">Computer science minor supporting simulation, and robotics software development.</p>
-        <div class="edu-badges"><span>Programming</span><span>Software Foundations</span><span>Web Development</span><span>Computational Tools</span></div>
-      </article>
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-head reveal">
+<div>
+<span class="eyebrow">04 / Studies</span>
+<h2>Education</h2>
+</div>
+</div>
+<div class="education-grid">
+<article class="edu-card featured reveal">
+<div class="edu-top">
+<span aria-hidden="true" class="edu-icon">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path><path d="M22 10v6"></path></svg>
+</span>
+<div>
+<div class="edu-period">June 2024 — December 2026 · Completed</div>
+<h3>Technical University of Munich</h3>
+<p class="edu-degree">Master Of Science · Aerospace Engineering</p>
+</div>
+</div>
+<p class="edu-focus">Graduate studies focused on flight control, UAV autonomy, state estimation, and fault detection for unmanned aerial systems.</p>
+<div class="edu-badges">
+<span>German Grade: 1.8</span><span>Flight Control</span><span>State Estimation</span><span>Fault Detection</span><span>UAV Systems</span>
+</div>
+<details><summary>Coursework &amp; Highlights</summary><ul class="edu-highlights">
+<li>Thesis research spanning observer-based actuator fault detection and nonlinear flight mechanics modelling of the AREA intermeshing-rotor drone.</li>
+<li>Completed semester thesis work with a grade of 1.3, comparing Luenberger, Thau, EKF and UKF residual-generation methods under actuator faults and parametric uncertainty.</li>
+<li>Built a graduate profile spanning control systems, autonomous systems, UAV design, flight dynamics, estimation, and simulation-based validation.</li>
+<li>Contributed to HORYZN flight testing and control activities, including safety-critical control allocation and mission-oriented control strategies for a manned octacopter platform.</li>
+<li>Represented HORYZN and student aerospace work at major industry events, including Paris Air Show 2025 and ILA Berlin 2026.</li>
+</ul></details></article>
+<article class="edu-card compact reveal">
+<div class="edu-top">
+<span aria-hidden="true" class="edu-icon">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5V4a2 2 0 0 1 2-2h12v20H6a2 2 0 0 1-2-2.5z"></path><path d="M8 7h6"></path><path d="M8 11h8"></path></svg>
+</span>
+<div>
+<div class="edu-period">Sep 2018 — Sep 2022</div>
+<h3>National University of Sciences and Technology (NUST)</h3>
+<p class="edu-degree">Bachelor Of Engineering · Mechanical Engineering</p>
+</div>
+</div>
+<p class="edu-focus">Mechanical engineering foundation with emphasis on aircraft structures, CAD/CAE, manufacturing, mechatronics, and UAV system integration.</p>
+<div class="edu-badges">
+<span>CGPA 3.8/4.0</span><span>Top 3%</span><span>Mechanical Design</span><span>Manufacturing</span><span>Robotics And Mechatronics</span><span>UAV Design</span>
+</div>
+<details><summary>Coursework &amp; Highlights</summary><ul class="edu-highlights">
+<li>Graduated in the top 3% of the class with a 3.8/4.0 CGPA.</li>
+<li>Awarded the Rector’s Gold Medal and recognised for the best undergraduate project/thesis.</li>
+<li>Designed and manufactured a hybrid eVTOL UAV using carbon-fibre composites and additive manufacturing, with Pixhawk, ArduPilot and Mission Planner integration.</li>
+<li>Developed a strong engineering base in CAD modelling, structural design, GD&amp;T, prototyping, manufacturing, and system-level UAV design.</li>
+</ul></details></article>
+<article class="edu-card compact reveal">
+<div class="edu-top">
+<span aria-hidden="true" class="edu-icon">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v4"></path><path d="M12 18v4"></path><path d="m4.93 4.93 2.83 2.83"></path><path d="m16.24 16.24 2.83 2.83"></path><path d="M2 12h4"></path><path d="M18 12h4"></path><circle cx="12" cy="12" r="4"></circle></svg>
+</span>
+<div>
+<div class="edu-period">Aug 2023 — May 2024</div>
+<h3>National University of Sciences and Technology (NUST)</h3>
+<p class="edu-degree">Graduate Study · Mechatronics, Robotics And Automation Engineering</p>
+</div>
+</div>
+<p class="edu-focus">Robotics and automation coursework strengthening the bridge between mechanical systems, control, autonomy and intelligent machines.</p>
+<div class="edu-badges"><span>SLAM</span><span>Robot Mechanics</span><span>Control</span><span>Artificial Intelligence</span></div>
+</article>
+<article class="edu-card compact reveal">
+<div class="edu-top">
+<span aria-hidden="true" class="edu-icon">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>
+</span>
+<div>
+<div class="edu-period">Sep 2018 — Jun 2022</div>
+<h3>National University of Sciences and Technology (NUST)</h3>
+<p class="edu-degree">Minor · Computer Science</p>
+</div>
+</div>
+<p class="edu-focus">Computer science minor supporting simulation, and robotics software development.</p>
+<div class="edu-badges"><span>Programming</span><span>Software Foundations</span><span>Web Development</span><span>Computational Tools</span></div>
+</article>
+</div>
+</div>
 </section>
-
-<!-- ===================== ACHIEVEMENTS ===================== -->
 <section id="achievements">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Achievements</span>
-        <h2>Distinctions &amp; field recognition.</h2>
-        <p>Selected awards and competition outcomes highlighting academic excellence, leadership, technical execution and international exposure.</p>
-      </div>
-      <!-- <div class="tag">AWARDS · COMPETITIONS</div> -->
-    </div>
+<div class="wrap">
+<div class="sec-head reveal">
+<div>
+<span class="eyebrow">05 / Distinctions</span>
+<h2>Awards &amp; Recognition</h2>
+</div>
+</div>
+<h3 class="award-category">Academic Distinction</h3><div class="achievements-grid"><article class="achievement-card reveal">
+<div class="achievement-top">
+<span aria-hidden="true" class="achievement-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v4a5 5 0 0 1-10 0V4z"></path><path d="M5 5H3v2a4 4 0 0 0 4 4"></path><path d="M19 5h2v2a4 4 0 0 1-4 4"></path></svg></span>
+<div><h3>Rector’s Gold Medal</h3><p class="achievement-meta">NUST · Academic Excellence</p></div>
+</div>
+<p>Recognised as a top-performing Mechanical Engineering graduate, including <strong>best undergraduate project/thesis</strong> and graduation within the <strong>top 3%</strong> of the class.</p>
+<div class="evidence-links">
+<a class="evidence-link" href="assets/documents/rectors-gold-medal.pdf" target="_blank">Award Certificate</a>
+</div>
+</article><article class="achievement-card reveal">
+<div class="achievement-top">
+<span aria-hidden="true" class="achievement-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l4 8 6 2-6 2-4 8-4-8-6-2 6-2 4-8z"></path><path d="M19 3v4"></path><path d="M21 5h-4"></path></svg></span>
+<div><h3>High Achiever Recognition</h3><p class="achievement-meta">Merit · Leadership</p></div>
+</div>
+<p>Awarded High Achiever’s Certificate and Gold Medal of Merit for podium finishes and contributions to national and international engineering competitions.</p>
+<div class="evidence-links">
+<a class="evidence-link" href="assets/documents/high-achiever-certificate.png" target="_blank">Recognition Certificate</a>
+</div>
+</article></div><h3 class="award-category">Engineering Competitions</h3><div class="achievements-grid"><article class="achievement-card reveal">
+<div class="achievement-top">
+<span aria-hidden="true" class="achievement-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M3 13h4l3-6h4l3 6h4"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M5 13h14"></path></svg></span>
+<div><h3>BAJA SAE Arizona</h3><p class="achievement-meta">Team Markhor · USA</p></div>
+</div>
+<p>Led a 60-member multidisciplinary team as Team Captain and Chief Engineer, achieving <strong>4th place</strong> in the BAJA SAE Global Sales Presentation.</p>
+<div class="evidence-links">
+<a class="evidence-link" href="assets/documents/baja-sae-participation-certificate.pdf" target="_blank">Competition Certificate</a>
+</div>
+</article><article class="achievement-card reveal">
+<div class="achievement-top">
+<span aria-hidden="true" class="achievement-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.4 4.6 1.7 6.9L12 17.3 5.7 21l1.7-6.9L2 9.5 9 9l3-7z"></path></svg></span>
+<div><h3>National Piston Cup Challenge</h3><p class="achievement-meta">Vehicle Competition</p></div>
+</div>
+<p>Contributed to award-winning vehicle design and execution, securing <strong>2nd place overall</strong> at national level.</p>
 
-    <h3 class="award-category">Academic distinction</h3><div class="achievements-grid"><article class="achievement-card reveal">
-        <div class="achievement-top">
-          <span class="achievement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M5 5H3v2a4 4 0 0 0 4 4"/><path d="M19 5h2v2a4 4 0 0 1-4 4"/></svg></span>
-          <div><h3>Rector’s Gold Medal</h3><p class="achievement-meta">NUST · Academic Excellence</p></div>
-        </div>
-        <p>Recognised as a top-performing Mechanical Engineering graduate, including <strong>best undergraduate project/thesis</strong> and graduation within the <strong>top 3%</strong> of the class.</p>
-        <div class="evidence-links">
-          <a class="evidence-link" href="assets/documents/rectors-gold-medal.pdf" target="_blank">Award Certificate</a>
-        </div>
-      </article><article class="achievement-card reveal">
-        <div class="achievement-top">
-          <span class="achievement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l4 8 6 2-6 2-4 8-4-8-6-2 6-2 4-8z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg></span>
-          <div><h3>High Achiever Recognition</h3><p class="achievement-meta">Merit · Leadership</p></div>
-        </div>
-        <p>Awarded High Achiever’s Certificate and Gold Medal of Merit for podium finishes and contributions to national and international engineering competitions.</p>
-        <div class="evidence-links">
-          <a class="evidence-link" href="assets/documents/high-achiever-certificate.png" target="_blank">Recognition Certificate</a>
-        </div>
-      </article></div><h3 class="award-category">Engineering competitions</h3><div class="achievements-grid"><article class="achievement-card reveal">
-        <div class="achievement-top">
-          <span class="achievement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h4l3-6h4l3 6h4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 13h14"/></svg></span>
-          <div><h3>BAJA SAE Arizona</h3><p class="achievement-meta">Team Markhor · USA</p></div>
-        </div>
-        <p>Led a 60-member multidisciplinary team as Team Captain and Chief Engineer, achieving <strong>4th place</strong> in the BAJA SAE Global Sales Presentation.</p>
-        <div class="evidence-links">
-          <a class="evidence-link" href="assets/documents/baja-sae-participation-certificate.pdf" target="_blank">Competition Certificate</a>
-        </div>
-      </article><article class="achievement-card reveal">
-        <div class="achievement-top">
-          <span class="achievement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 .5-5.4 4.6 1.7 6.9L12 17.3 5.7 21l1.7-6.9L2 9.5 9 9l3-7z"/></svg></span>
-          <div><h3>National Piston Cup Challenge</h3><p class="achievement-meta">Vehicle Competition</p></div>
-        </div>
-        <p>Contributed to award-winning vehicle design and execution, securing <strong>2nd place overall</strong> at national level.</p>
-        <div class="evidence-links">
-          <a class="evidence-link" href="https://www.facebook.com/permalink.php/?story_fbid=307463848915401&id=100089553657899" target="_blank" rel="noopener">Award Evidence</a>
-        </div>
-      </article><article class="achievement-card reveal">
-        <div class="achievement-top">
-          <span class="achievement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><path d="M16 17l2 2 4-5"/></svg></span>
-          <div><h3>ASME CAD Competitions</h3><p class="achievement-meta">Speed CAD · TeamCAD</p></div>
-        </div>
-        <p>Secured <strong>3rd place</strong> in American Society of Mechanical Engineers Speed CAD and TeamCAD challenges.</p>
-        <div class="evidence-links">
-          <a class="evidence-link" href="assets/documents/asme-speed-cad-certificate.pdf" target="_blank">Speed CAD Certificate</a>
-          <a class="evidence-link" href="assets/documents/asme-team-cad-certificate.pdf" target="_blank">Team CAD Certificate</a>
-        </div>
-      </article><article class="achievement-card reveal">
-        <div class="achievement-top">
-          <span class="achievement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M2 12h20"/><path d="M4.9 4.9l14.2 14.2"/><path d="M19.1 4.9 4.9 19.1"/><circle cx="12" cy="12" r="4"/></svg></span>
-          <div><h3>GoAero Challenge</h3><p class="achievement-meta">HORYZN · Flight Control</p></div>
-        </div>
-        <p>Contributed to HORYZN flight testing and control activities for a manned octacopter platform; the team advanced through the <strong>first and second stages</strong> of the challenge.</p>
-        <div class="evidence-links">
-          <a class="evidence-link" href="https://www.goaeroprize.com/stage-2-winning-teams/horyzn" target="_blank" rel="noopener">Challenge Announcements</a>
-        </div>
-      </article></div><h3 class="award-category">Technical judging & service</h3><div class="achievements-grid"><article class="achievement-card reveal">
-        <div class="achievement-top">
-          <span class="achievement-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v8h14v-8"/><path d="M9 18v-5h6v5"/><path d="M12 4v14"/></svg></span>
-          <div><h3>IMechE UAS Challenge</h3><p class="achievement-meta">UAV Competition · Technical Judge</p></div>
-        </div>
-        <p>Served as a technical judge for the IMechE UAS Challenge Pakistan, assessing student UAV concepts across <strong>design quality</strong>, <strong>systems integration</strong>, <strong>mission readiness</strong> and <strong>engineering execution</strong>.</p>
-        <div class="evidence-links">
-          <a class="evidence-link" href="assets/documents/uas-challenge-pakistan-2022.pdf" target="_blank">Certificate 2022</a>
-          <a class="evidence-link" href="assets/documents/uas-challenge-pakistan-2023.pdf" target="_blank">Certificate 2023</a>
-
-        </div>
-      </article></div></div>
+</article><article class="achievement-card reveal">
+<div class="achievement-top">
+<span aria-hidden="true" class="achievement-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h10"></path><path d="M16 17l2 2 4-5"></path></svg></span>
+<div><h3>ASME CAD Competitions</h3><p class="achievement-meta">Speed CAD · TeamCAD</p></div>
+</div>
+<p>Secured <strong>3rd place</strong> in American Society of Mechanical Engineers Speed CAD and TeamCAD challenges.</p>
+<div class="evidence-links">
+<a class="evidence-link" href="assets/documents/asme-speed-cad-certificate.pdf" target="_blank">Speed CAD Certificate</a>
+<a class="evidence-link" href="assets/documents/asme-team-cad-certificate.pdf" target="_blank">Team CAD Certificate</a>
+</div>
+</article><article class="achievement-card reveal">
+<div class="achievement-top">
+<span aria-hidden="true" class="achievement-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20"></path><path d="M2 12h20"></path><path d="M4.9 4.9l14.2 14.2"></path><path d="M19.1 4.9 4.9 19.1"></path><circle cx="12" cy="12" r="4"></circle></svg></span>
+<div><h3>GoAERO Challenge</h3><p class="achievement-meta">HORYZN · Flight Control</p></div>
+</div>
+<p>Contributed to HORYZN flight testing and control activities for a manned octacopter platform; the team advanced through the <strong>first and second stages</strong> of the challenge.</p>
+<div class="evidence-links">
+<a class="evidence-link" href="https://www.goaeroprize.com/stage-2-winning-teams/horyzn" rel="noopener" target="_blank">Challenge Announcements</a>
+</div>
+</article></div><h3 class="award-category">Technical Judging &amp; Service</h3><div class="achievements-grid"><article class="achievement-card reveal">
+<div class="achievement-top">
+<span aria-hidden="true" class="achievement-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"></path><path d="M5 10v8h14v-8"></path><path d="M9 18v-5h6v5"></path><path d="M12 4v14"></path></svg></span>
+<div><h3>IMechE UAS Challenge</h3><p class="achievement-meta">UAV Competition · Technical Judge</p></div>
+</div>
+<p>Served as a technical judge for the IMechE UAS Challenge Pakistan, assessing student UAV concepts across <strong>design quality</strong>, <strong>systems integration</strong>, <strong>mission readiness</strong> and <strong>engineering execution</strong>.</p>
+<div class="evidence-links">
+<a class="evidence-link" href="assets/documents/uas-challenge-pakistan-2022.pdf" target="_blank">Certificate 2022</a>
+<a class="evidence-link" href="assets/documents/uas-challenge-pakistan-2023.pdf" target="_blank">Certificate 2023</a>
+</div>
+</article></div></div>
 </section>
-
-<!-- ===================== SKILLS ===================== -->
 <section id="skills">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div>
-        <span class="eyebrow">Capabilities</span>
-        <h2>Engineering toolkit.</h2>
-        <p>Equally comfortable in a control loop, a CAD model and a ROS 2 node.</p>
-      </div>
-      <div class="tag">CONTROL · ESTIMATION · DESIGN</div>
-    </div>
-
-    <div class="skill-grid">
-      <div class="skill-col reveal">
-        <h3>Control &amp; Estimation</h3>
-        <ul>
-          <li>Control Allocation</li><li>Control Systems</li><li>State Estimation</li><li>Path Planning</li>
-
-        </ul>
-      </div>
-      <div class="skill-col reveal">
-        <h3>Modelling &amp; Software</h3>
-        <ul>
-          <li>MATLAB</li><li>Simulink</li><li>Simscape</li><li>Python</li><li>C++</li><li>ROS 2</li><li>Git</li><li>Linux</li><li>LaTeX</li>
-        </ul>
-      </div>
-      <div class="skill-col reveal">
-        <h3>Design &amp; Hardware</h3>
-        <ul>
-          <li>SolidWorks</li><li>CATIA V5</li><li>ANSYS FEA</li><li>Femap</li><li>OpenFOAM</li><li>EASA Part 21J</li><li>CS-23</li><li>GD&amp;T</li><li>CFRP composites</li>
-          <li>Additive mfg.</li><li>Pixhawk / ArduPilot</li><li>PX4</li>
-        </ul>
-      </div>
-    </div>
-  <br>
-    <span class="eyebrow">Certifications / verified documents</span>
-    <div class="creds reveal">
-       <span class="c"><a class="muted" href="assets/documents/easa-a1-a3-drone-license.pdf" target="_blank">EASA A1/A3 Drone Pilot</a></span>
-       <span class="c"><a class="muted" href="assets/documents/aerial-robotics-certificate.pdf" target="_blank">Aerial Robotics Specialization</a></span>
-       <span class="c"><a class="muted" href="assets/documents/modern-robotics-certificate.pdf" target="_blank">Modern Robotics: Mechanics, Planning &amp; Control</a></span>
-       <span class="c"><a class="muted" href="assets/documents/additive-manufacturing-specialization-certificate.pdf" target="_blank">Additive Manufacturing Specialization</a></span>
-    </div>
-
-    <!-- <div class="document-hub reveal">
-      <h3>Credential &amp; Document Archive</h3>
-      <p>Repository-hosted copies of portfolio certificates, course records and available experience letters.</p>
-      <div class="evidence-links">
-        <a class="evidence-link" href="assets/documents/portfolio-certificates.pdf" target="_blank">Certificates &amp; Awards</a>
-        <a class="evidence-link" href="assets/documents/portfolio-courses.pdf" target="_blank">Course Certificates</a>
-        <a class="evidence-link" href="assets/documents/bachelors-thesis-hybrid-vtol-uav.pdf" target="_blank">Bachelor’s Thesis</a>
-        <a class="evidence-link" href="assets/documents/microbubbles-experience-letter.png" target="_blank">Microbubbles Letter</a>
-        <a class="evidence-link" href="assets/documents/turkish-aerospace-experience-letter.pdf" target="_blank">Turkish Aerospace Letter</a>
-      </div>
-    </div> -->
-
-    <span class="eyebrow">References</span>
-    <div class="references-grid reveal">
-      <article class="reference-card">
-        <h4>Sebastian Letschert</h4>
-        <p class="reference-role">Head of Development and Production</p>
-        <p class="reference-company">Bruker Biosensors GmbH</p>
-        <div class="reference-contact">
-            <!-- <a class="reference-action" href="te:+49892314163998" aria-label="Call Sebastian Letschert" title="+49 89 2314163998"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.61a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6.3 6.3l1.26-1.26a2 2 0 0 1 2.11-.45c.84.28 1.71.48 2.61.6A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a> -->
-          <a class="reference-action" href="https://www.linkedin.com/in/sebastian-letschert-393a79142/" target="_blank" rel="noopener" aria-label="Find Sebastian Letschert on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"/></svg><span>LinkedIn</span></a>
-          <a class="reference-action" href="mailto:Sebastian.Letschert@bruker.com" aria-label="Email Sebastian Letschert" title="Sebastian.Letschert@bruker.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-        </div>
-      </article>
-
-      <article class="reference-card">
-        <h4>Francisco Sanchez</h4>
-        <p class="reference-role">Senior Development Engineer and Fablab Instructor</p>
-        <p class="reference-company"> Massachusetts Institute of Technology and Microbubbles GmbH</p>
-        <div class="reference-contact">
-          <!-- <a class="reference-action" href="tel:+34616692712" aria-label="Call Francisco Sanchez" title="+34 616 69 27 12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.61a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6.3 6.3l1.26-1.26a2 2 0 0 1 2.11-.45c.84.28 1.71.48 2.61.6A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a> -->
-          <a class="reference-action" href="https://www.linkedin.com/in/fsancheza/" target="_blank" rel="noopener" aria-label="Find Francisco Sanchez on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"/></svg><span>LinkedIn</span></a>
-          <span class="reference-action is-disabled" role="link" aria-disabled="true" aria-label="Email for Francisco Sanchez not provided" title="Email not provided"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></span>
-        </div>
-      </article>
-
-      <article class="reference-card">
-        <h4>Zoe Mbikayi</h4>
-        <p class="reference-role">Research Associate at Institute of Flight System Dynamics</p>
-        <p class="reference-company">Technical University of Munich</p>
-        <div class="reference-contact">
-          <!-- <a class="reference-action" href="tel:+491746586352" aria-label="Call Zoe Mbikayi" title="+49 174 6586352"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.61a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6.3 6.3l1.26-1.26a2 2 0 0 1 2.11-.45c.84.28 1.71.48 2.61.6A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a> -->
-          <a class="reference-action" href="https://www.linkedin.com/in/zoe-mbikayi/" target="_blank" rel="noopener" aria-label="Find Zoe Mbikayi on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"/></svg><span>LinkedIn</span></a>
-          <a class="reference-action" href="mailto:zoe.mbikayi@tum.de" aria-label="Email Zoe Mbikayi" title="zoe.mbikayi@tum.de"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-          <a class="reference-action" href="https://scholar.google.com/citations?user=V4riC-AAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="View Zoe Mbikayi on Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"/><path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"/><path d="M21 10.5v5h2v-6.1l-2 1.1z"/></svg><span>Scholar</span></a>
-        </div>
-      </article>
-
-      <article class="reference-card">
-        <h4>Musa Yıldırım</h4>
-        <p class="reference-role">Project Manager</p>
-        <p class="reference-company">Turkish Aerospace Industries</p>
-        <div class="reference-contact">
-          <!-- <a class="reference-action" href="tel:+905354800313" aria-label="Call Musa Yildrim" title="+90 535 480 0313"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.61a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6.3 6.3l1.26-1.26a2 2 0 0 1 2.11-.45c.84.28 1.71.48 2.61.6A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a> -->
-          <a class="reference-action" href="https://www.linkedin.com/in/sbmusam/" target="_blank" rel="noopener" aria-label="Find Musa Yildrim on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"/></svg><span>LinkedIn</span></a>
-          <a class="reference-action" href="mailto:musa.yildrim@tai.com" aria-label="Email Musa Yildrim" title="musa.yildrim@tai.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-        </div>
-      </article>
-
-      <article class="reference-card">
-        <h4>Mohsan Haider</h4>
-        <p class="reference-role">Senior Engineering Manager</p>
-        <p class="reference-company">Lockheed Martin and Turkish Aerospace Industries</p>
-        <div class="reference-contact">
-          <!-- <a class="reference-action" href="tel:+923349888891" aria-label="Call Mohsan Haider" title="+92 334 9888891"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.61a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6.3 6.3l1.26-1.26a2 2 0 0 1 2.11-.45c.84.28 1.71.48 2.61.6A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a> -->
-          <a class="reference-action" href="https://www.linkedin.com/in/mohsan-haider-10754654/" target="_blank" rel="noopener" aria-label="Find Mohsan Haider on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"/></svg><span>LinkedIn</span></a>
-          <a class="reference-action" href="mailto:mohsan.haider@tai.com" aria-label="Email Mohsan Haider" title="mohsan.haider@tai.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-        </div>
-      </article>
-
-      <article class="reference-card">
-        <h4>Dr. Emad Uddin</h4>
-        <p class="reference-role">Professor</p>
-        <p class="reference-company">KAIST and National University of Sciences and Technology</p>
-        <div class="reference-contact">
-          <!-- <a class="reference-action" href="tel:+923319109992" aria-label="Call Dr. Emad Uddin" title="+92 331 9109992"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.61a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6.3 6.3l1.26-1.26a2 2 0 0 1 2.11-.45c.84.28 1.71.48 2.61.6A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a> -->
-          <a class="reference-action" href="https://www.linkedin.com/in/emad-uddin-ph-d-9ba94987/" target="_blank" rel="noopener" aria-label="Find Dr. Emad Uddin on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"/></svg><span>LinkedIn</span></a>
-          <a class="reference-action" href="mailto:emaduddin@smme.nust.edu.pk" aria-label="Email Dr. Emad Uddin" title="emaduddin@smme.nust.edu.pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-          <a class="reference-action" href="https://scholar.google.com/citations?user=EFyJTjkAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="View Dr. Emad Uddin on Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"/><path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"/><path d="M21 10.5v5h2v-6.1l-2 1.1z"/></svg><span>Scholar</span></a>
-        </div>
-      </article>
-
-      <article class="reference-card">
-        <h4>Dr. Zaib Ali</h4>
-        <p class="reference-role">Associate Professor</p>
-        <p class="reference-company">University of Cambridge and National University of Sciences and Technology</p>
-        <div class="reference-contact">
-          <!-- <a class="reference-action" href="tel:+923331739958" aria-label="Call Dr. Zaib Ali" title="+92 333 1739958"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.61a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6.3 6.3l1.26-1.26a2 2 0 0 1 2.11-.45c.84.28 1.71.48 2.61.6A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a> -->
-          <a class="reference-action" href="https://www.linkedin.com/in/dr-zaib-ali-a3243668/" target="_blank" rel="noopener" aria-label="Find Dr Zaib Ali on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"/></svg><span>LinkedIn</span></a>
-          <a class="reference-action" href="mailto:zaib.ali@smme.nust.edu.pk" aria-label="Email Dr. Zaib Ali" title="zaib.ali@smme.nust.edu.pk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-          <a class="reference-action" href="https://scholar.google.com/citations?user=1lev-jEAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="View Dr. Zaib Ali on Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"/><path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"/><path d="M21 10.5v5h2v-6.1l-2 1.1z"/></svg><span>Scholar</span></a>
-        </div>
-      </article>
-
-
-      <article class="reference-card">
-        <h4>Dr. Samiur Rahman Shah</h4>
-        <p class="reference-role">Ex. Assistant Professor and Supervisor BAJA SAE</p>
-        <p class="reference-company">Centrale Nantes and National University of Sciences and Technology</p>
-        <div class="reference-contact">
-          <!-- <a class="reference-action" href="tel:+923341513862" aria-label="Call Dr. Samiur Rahman Shah" title="+92 334 1513862"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.6 2.61a2 2 0 0 1-.45 2.11L8 9.7a16 16 0 0 0 6.3 6.3l1.26-1.26a2 2 0 0 1 2.11-.45c.84.28 1.71.48 2.61.6A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a> -->
-          <a class="reference-action" href="https://www.linkedin.com/in/samiur-rahman-shah-93b62321/" target="_blank" rel="noopener" aria-label="Find Dr. Samiur Rahman Shah on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"/></svg><span>LinkedIn</span></a>
-          <a class="reference-action" href="mailto:samiurrahmanshah@gmail.com" aria-label="Email Dr. Samiur Rahman Shah" title="samiurrahmanshah@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-          <a class="reference-action" href="https://scholar.google.com/citations?user=Qkw9tCYAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="View Dr. Samiur Rahman Shah on Google Scholar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"/><path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"/><path d="M21 10.5v5h2v-6.1l-2 1.1z"/></svg><span>Scholar</span></a>
-        </div>
-      </article>
-
-    </div>
-  </div>
+<div class="wrap">
+<div class="sec-head reveal">
+<div>
+<span class="eyebrow">06 / Expertise</span>
+<h2>Engineering Toolkit</h2>
+</div>
+</div>
+<div class="skill-grid">
+<div class="skill-col reveal"><span class="eyebrow">01</span>
+<h3>Control &amp; Estimation</h3>
+<ul>
+<li>Control Allocation</li><li>Control Systems</li><li>State Estimation</li><li>Path Planning</li>
+</ul>
+<a href="projects/actuator-fault-detection.html">Compare Fault Detection Methods ↗</a></div>
+<div class="skill-col reveal"><span class="eyebrow">02</span>
+<h3>Modelling &amp; Software</h3>
+<ul>
+<li>MATLAB</li><li>Simulink</li><li>Simscape</li><li>Python</li><li>C++</li><li>ROS 2</li><li>Git</li><li>Linux</li><li>LaTeX</li>
+</ul>
+<a href="projects/multirotor-autonomy.html">Explore The Autonomy Stack ↗</a></div>
+<div class="skill-col reveal"><span class="eyebrow">03</span>
+<h3>Design &amp; Hardware</h3>
+<ul>
+<li>SolidWorks</li><li>CATIA V5</li><li>ANSYS FEA</li><li>Femap</li><li>OpenFOAM</li><li>EASA Part 21J</li><li>CS-23</li><li>GD&amp;T</li><li>CFRP Composites</li>
+<li>Additive Manufacturing</li><li>Pixhawk / ArduPilot</li><li>PX4</li>
+</ul>
+<a href="projects/evtol-uavs.html">See The eVTOL Prototype ↗</a></div>
+</div>
+<details id="creds"><summary>Certificates &amp; Licences<small>04</small></summary><div class="creds reveal">
+<span class="c"><a class="muted" href="assets/documents/easa-a1-a3-drone-license.pdf" target="_blank">EASA A1/A3 Drone Pilot</a></span>
+<span class="c"><a class="muted" href="assets/documents/aerial-robotics-certificate.pdf" target="_blank">Aerial Robotics Specialization</a></span>
+<span class="c"><a class="muted" href="assets/documents/modern-robotics-certificate.pdf" target="_blank">Modern Robotics: Mechanics, Planning &amp; Control</a></span>
+<span class="c"><a class="muted" href="assets/documents/additive-manufacturing-specialization-certificate.pdf" target="_blank">Additive Manufacturing Specialization</a></span>
+</div></details>
+<details id="references-grid" open=""><summary>Professional References<small>08</small></summary><div class="references-grid reveal">
+<article class="reference-card">
+<h4>Sebastian Letschert</h4>
+<p class="reference-role">Head of Development and Production</p>
+<p class="reference-company">Bruker Biosensors GmbH</p>
+<div class="reference-contact">
+<a aria-label="Find Sebastian Letschert On LinkedIn" class="reference-action" href="https://www.linkedin.com/in/sebastian-letschert-393a79142/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"></path></svg><span>LinkedIn</span></a>
+<a aria-label="Email Sebastian Letschert" class="reference-action" href="mailto:Sebastian.Letschert@bruker.com" title="Sebastian.Letschert@bruker.com"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Email</span></a>
+</div>
+</article>
+<article class="reference-card">
+<h4>Francisco Sanchez</h4>
+<p class="reference-role">Senior Development Engineer and Fablab Instructor</p>
+<p class="reference-company"> Massachusetts Institute of Technology and Microbubbles GmbH</p>
+<div class="reference-contact">
+<a aria-label="Find Francisco Sanchez On LinkedIn" class="reference-action" href="https://www.linkedin.com/in/fsancheza/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"></path></svg><span>LinkedIn</span></a>
+</div>
+</article>
+<article class="reference-card">
+<h4>Zoe Mbikayi</h4>
+<p class="reference-role">Research Associate at Institute of Flight System Dynamics</p>
+<p class="reference-company">Technical University of Munich</p>
+<div class="reference-contact">
+<a aria-label="Find Zoe Mbikayi On LinkedIn" class="reference-action" href="https://www.linkedin.com/in/zoe-mbikayi/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"></path></svg><span>LinkedIn</span></a>
+<a aria-label="Email Zoe Mbikayi" class="reference-action" href="mailto:zoe.mbikayi@tum.de" title="zoe.mbikayi@tum.de"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Email</span></a>
+<a aria-label="View Zoe Mbikayi On Google Scholar" class="reference-action" href="https://scholar.google.com/citations?user=V4riC-AAAAAJ&amp;hl=en" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"></path><path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"></path><path d="M21 10.5v5h2v-6.1l-2 1.1z"></path></svg><span>Scholar</span></a>
+</div>
+</article>
+<article class="reference-card">
+<h4>Musa Yıldırım</h4>
+<p class="reference-role">Project Manager</p>
+<p class="reference-company">Turkish Aerospace Industries</p>
+<div class="reference-contact">
+<a aria-label="Find Musa Yildrim On LinkedIn" class="reference-action" href="https://www.linkedin.com/in/sbmusam/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"></path></svg><span>LinkedIn</span></a>
+<a aria-label="Email Musa Yildrim" class="reference-action" href="mailto:musa.yildrim@tai.com" title="musa.yildrim@tai.com"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Email</span></a>
+</div>
+</article>
+<article class="reference-card">
+<h4>Mohsan Haider</h4>
+<p class="reference-role">Senior Engineering Manager</p>
+<p class="reference-company">Lockheed Martin and Turkish Aerospace Industries</p>
+<div class="reference-contact">
+<a aria-label="Find Mohsan Haider On LinkedIn" class="reference-action" href="https://www.linkedin.com/in/mohsan-haider-10754654/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"></path></svg><span>LinkedIn</span></a>
+<a aria-label="Email Mohsan Haider" class="reference-action" href="mailto:mohsan.haider@tai.com" title="mohsan.haider@tai.com"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Email</span></a>
+</div>
+</article>
+<article class="reference-card">
+<h4>Dr. Emad Uddin</h4>
+<p class="reference-role">Professor</p>
+<p class="reference-company">KAIST and National University of Sciences and Technology</p>
+<div class="reference-contact">
+<a aria-label="Find Dr. Emad Uddin On LinkedIn" class="reference-action" href="https://www.linkedin.com/in/emad-uddin-ph-d-9ba94987/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"></path></svg><span>LinkedIn</span></a>
+<a aria-label="Email Dr. Emad Uddin" class="reference-action" href="mailto:emaduddin@smme.nust.edu.pk" title="emaduddin@smme.nust.edu.pk"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Email</span></a>
+<a aria-label="View Dr. Emad Uddin On Google Scholar" class="reference-action" href="https://scholar.google.com/citations?user=EFyJTjkAAAAJ&amp;hl=en" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"></path><path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"></path><path d="M21 10.5v5h2v-6.1l-2 1.1z"></path></svg><span>Scholar</span></a>
+</div>
+</article>
+<article class="reference-card">
+<h4>Dr. Zaib Ali</h4>
+<p class="reference-role">Associate Professor</p>
+<p class="reference-company">University of Cambridge and National University of Sciences and Technology</p>
+<div class="reference-contact">
+<a aria-label="Find Dr Zaib Ali On LinkedIn" class="reference-action" href="https://www.linkedin.com/in/dr-zaib-ali-a3243668/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"></path></svg><span>LinkedIn</span></a>
+<a aria-label="Email Dr. Zaib Ali" class="reference-action" href="mailto:zaib.ali@smme.nust.edu.pk" title="zaib.ali@smme.nust.edu.pk"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Email</span></a>
+<a aria-label="View Dr. Zaib Ali On Google Scholar" class="reference-action" href="https://scholar.google.com/citations?user=1lev-jEAAAAJ&amp;hl=en" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"></path><path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"></path><path d="M21 10.5v5h2v-6.1l-2 1.1z"></path></svg><span>Scholar</span></a>
+</div>
+</article>
+<article class="reference-card">
+<h4>Dr. Samiur Rahman Shah</h4>
+<p class="reference-role">Ex. Assistant Professor and Supervisor BAJA SAE</p>
+<p class="reference-company">Centrale Nantes and National University of Sciences and Technology</p>
+<div class="reference-contact">
+<a aria-label="Find Dr. Samiur Rahman Shah On LinkedIn" class="reference-action" href="https://www.linkedin.com/in/samiur-rahman-shah-93b62321/" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zM8 18H5.5V9H8v9zM6.75 7.8A1.45 1.45 0 1 1 8.2 6.35 1.45 1.45 0 0 1 6.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0 0 13 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 0 1 2.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"></path></svg><span>LinkedIn</span></a>
+<a aria-label="Email Dr. Samiur Rahman Shah" class="reference-action" href="mailto:samiurrahmanshah@gmail.com" title="samiurrahmanshah@gmail.com"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg><span>Email</span></a>
+<a aria-label="View Dr. Samiur Rahman Shah On Google Scholar" class="reference-action" href="https://scholar.google.com/citations?user=Qkw9tCYAAAAJ&amp;hl=en" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"></path><path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"></path><path d="M21 10.5v5h2v-6.1l-2 1.1z"></path></svg><span>Scholar</span></a>
+</div>
+</article>
+</div></details>
+</div>
 </section>
-
-
-<!-- ===================== CONTACT ===================== -->
-<section id="contact" class="contact">
-  <div class="wrap">
-    <span class="eyebrow reveal" style="justify-content:center">Let's talk</span>
-    <h2 class="reveal" style="margin-top:18px">Building something that has to fly — and stay flying?</h2>
-    <p class="reveal">For engineering collaborations, aerospace research and conversations about aircraft design, flight dynamics or autonomy, reach me by email.</p>
-    <div class="links-row reveal">
-      <a class="link-btn" href="mailto:aqib.habib@tum.de">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-
-      </a>
-      <a class="link-btn" href="https://linkedin.com/in/aqibhabib" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0H4.414A4.414 4.414 0 000 4.414v15.172A4.414 4.414 0 004.414 24h15.172A4.414 4.414 0 0024 19.586V4.414A4.414 4.414 0 0019.586 0zM8 18H5.5V9H8v9zm-1.25-10.2A1.45 1.45 0 118.2 6.35 1.45 1.45 0 016.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0013 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 012.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"/></svg>
-
-      </a>
-      <a class="link-btn" href="https://github.com/Aqib-Habib" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
-
-      </a>
-      <a class="link-btn" href="https://scholar.google.com/citations?user=S0-50WsAAAAJ&hl=en" target="_blank" rel="noopener">
-
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"/>
-      <path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"/>
-      <path d="M21 10.5v5h2v-6.1l-2 1.1z"/>
-    </svg>
-
-      </a>
-      <a class="link-btn" href="https://www.behance.net/aqibhabib" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm-1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H13.96c.13 3.211 3.483 3.312 4.588 2.029h1.726zm-7.07-4h4.738c-.099-1.598-1.184-2.155-2.356-2.155-1.265 0-1.967.659-2.382 2.155zM5.736 16.97c1.5 0 2.464-.673 2.464-2.058 0-1.422-.834-1.962-2.482-1.962H3.5v4.02h2.236zm-.18-5.77c1.4 0 2.296-.612 2.296-1.86 0-1.252-.93-1.71-2.314-1.71H3.5v3.57h2.056zM1 5.5h5.297c2.94 0 4.703 1.045 4.703 3.33 0 1.395-.668 2.337-1.96 2.86 1.65.45 2.5 1.67 2.5 3.36C11.54 17.79 9.39 19 6.49 19H1V5.5z"/></svg>
-      </a>
-    </div>
-  </div>
+<section class="contact" id="contact">
+<div class="wrap">
+<span class="eyebrow reveal">07 / Contact</span>
+<h2 class="reveal">Let’s Talk</h2><div class="invitation">For aerospace roles, prototype development or flight control projects, send me a note.</div>
+<p class="reveal"><a href="mailto:aqib.habib@tum.de">aqib.habib@tum.de ↗</a></p><button aria-live="polite" id="copy">Copy Email</button>
+<div class="links-row reveal">
+<a aria-label="Email" class="link-btn" href="mailto:aqib.habib@tum.de">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg>
+Email</a>
+<a aria-label="LinkedIn" class="link-btn" href="https://www.linkedin.com/in/aqibhabib/" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19.586 0H4.414A4.414 4.414 0 000 4.414v15.172A4.414 4.414 0 004.414 24h15.172A4.414 4.414 0 0024 19.586V4.414A4.414 4.414 0 0019.586 0zM8 18H5.5V9H8v9zm-1.25-10.2A1.45 1.45 0 118.2 6.35 1.45 1.45 0 016.75 7.8zM18.5 18H16v-4.7c0-1.2-.43-2-1.5-2A1.62 1.62 0 0013 13.2V18h-2.5V9H13v1.2a2.83 2.83 0 012.6-1.4c1.85 0 3.4 1.2 3.4 3.8V18z"></path></svg>
+LinkedIn</a>
+<a aria-label="GitHub" class="link-btn" href="https://github.com/Aqib-Habib" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"></path></svg>
+GitHub</a>
+<a aria-label="Google Scholar" class="link-btn" href="https://scholar.google.com/citations?user=S0-50WsAAAAJ&amp;hl=en" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+<path d="M12 3 1 9l11 6 11-6-11-6zm0 8.7L5.2 8 12 4.3 18.8 8 12 11.7z"></path>
+<path d="M5 11.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.5l-7 3.8-7-3.8z"></path>
+<path d="M21 10.5v5h2v-6.1l-2 1.1z"></path>
+</svg>
+Google Scholar</a>
+<a aria-label="Behance" class="link-btn" href="https://www.behance.net/aqibhabib" rel="noopener" target="_blank">
+<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M22 7h-7V5h7v2zm-1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H13.96c.13 3.211 3.483 3.312 4.588 2.029h1.726zm-7.07-4h4.738c-.099-1.598-1.184-2.155-2.356-2.155-1.265 0-1.967.659-2.382 2.155zM5.736 16.97c1.5 0 2.464-.673 2.464-2.058 0-1.422-.834-1.962-2.482-1.962H3.5v4.02h2.236zm-.18-5.77c1.4 0 2.296-.612 2.296-1.86 0-1.252-.93-1.71-2.314-1.71H3.5v3.57h2.056zM1 5.5h5.297c2.94 0 4.703 1.045 4.703 3.33 0 1.395-.668 2.337-1.96 2.86 1.65.45 2.5 1.67 2.5 3.36C11.54 17.79 9.39 19 6.49 19H1V5.5z"></path></svg>
+Behance</a>
+</div>
+</div>
 </section>
-
 </main>
-
-<footer>
-  <div class="wrap foot-inner">
-    <span>© <span id="yr"></span> Aqib Habib · Munich</span>
-     <!-- <span>Built from scratch · Hosted on GitHub Pages</span> -->
-  </div>
-</footer>
-
-<script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-
-/* mobile menu */
-const mb = document.getElementById('menuBtn'), nl = document.getElementById('navlinks');
-mb.addEventListener('click', ()=>{
-  const open = nl.classList.toggle('open');
-  mb.setAttribute('aria-expanded', open);
-});
-nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nl.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
-
-/* scroll reveal */
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!reduced){
-  const io = new IntersectionObserver((es)=>{
-    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-}else{
-  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
-}
-
-</script>
-</body>
+<footer><div class="frame"><a href="index.html">© <span id="yr"></span> Aqib Habib</a><a href="mailto:aqib.habib@tum.de">aqib.habib@tum.de ↗</a><a href="#top">Back To Top ↑</a></div></footer>
+<script src="assets/flight.js"></script></body>
 </html>

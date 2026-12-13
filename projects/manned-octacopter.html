@@ -1,132 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png">
-  <title>Manned Octacopter · GoAero — Aqib Habib</title>
-  <meta name="description" content="Safety-critical control allocation and flight-test work for HORYZN's Isar Falke manned octacopter in the GoAero Safety Challenge.">
-  <meta property="og:title" content="Manned Octacopter · GoAero Safety Challenge — Aqib Habib">
-  <meta property="og:description" content="Control, flight-test and team contributions to an emergency-response eVTOL demonstrator.">
-  <meta property="og:type" content="article">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/project-details.css">
-<link rel="stylesheet" href="../assets/dossier.css">
-</head>
-<body data-theme="violet">
-  <div class="read-progress" aria-hidden="true"></div>
-  <a class="skip" href="#project-story">Skip to project details</a>
-  <header class="site-nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="../index.html" aria-label="Aqib Habib — home"><span class="brand-mark"><span class="brand-dot"></span></span><span>Aqib Habib</span></a>
-      <nav class="nav-actions" aria-label="Project navigation"><a href="../index.html#work">Selected Projects</a><a href="../index.html#experience">Experience</a><a class="nav-contact" href="../index.html#contact">Get in Touch →</a></nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="project-hero">
-      <div class="wrap">
-        <div class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="../index.html#work">Projects</a><span>/</span><span>Manned Octacopter</span></div>
-        <div class="hero-grid">
-          <div class="reveal">
-            <span class="eyebrow">Flight Test · Safety · Control</span>
-            <h1>Manned Octacopter — GoAero Safety Challenge</h1>
-            <p class="hero-lede">Safety-critical control-system and flight-test work for HORYZN’s Isar Falke, an electric vertical-takeoff aircraft designed for rapid emergency response.</p>
-            <div class="hero-actions">
-              <a class="button primary" href="https://www.goaeroprize.com/stage-2-winning-teams/horyzn" target="_blank" rel="noopener">Challenge Profile ↗</a>
-              <a class="button secondary" href="https://horyzn.org/" target="_blank" rel="noopener">Meet HORYZN ↗</a>
-            </div>
-          </div>
-          <div class="hero-visual reveal" data-label="Octacopter · control allocation topology"><img src="../assets/images/octacopter.png" alt="Concept rendering of the project" width="2048" height="1152"></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="facts-bar"><div class="wrap facts">
-      <div class="fact"><span class="fact-label">Period</span><span class="fact-value">2024–2025</span></div>
-      <div class="fact"><span class="fact-label">Team</span><span class="fact-value">HORYZN · Munich</span></div>
-      <div class="fact"><span class="fact-label">My role</span><span class="fact-value">Flight Testing &amp; Control</span></div>
-      <div class="fact"><span class="fact-label">Aircraft</span><span class="fact-value">Isar Falke · eVTOL</span></div>
-    </div></div>
-
-    <div class="project-main" id="project-story">
-      <div class="wrap content-grid">
-        <aside class="toc" aria-label="On this page">
-          <div class="toc-label">On this page</div>
-          <nav><a href="#overview">Overview</a><a href="#contribution">My Contribution</a><a href="#approach">Approach</a><a href="#team">Contributors</a><a href="#results">Results</a></nav>
-          <p class="toc-note">HORYZN is a large multidisciplinary student team developing electric aircraft for humanitarian missions.</p>
-        </aside>
-
-        <article class="story">
-          <section class="content-section reveal" id="overview">
-            <div class="section-kicker"><span>01</span>Project overview</div>
-            <h2>Designing flight-control logic around a human-carrying safety case.</h2>
-            <p class="lead">The GoAero challenge centres on compact, rapidly deployable aircraft that can reach places where roads and runways cannot. For a manned multicopter, control decisions must be made with explicit attention to redundancy, degraded operation and safe test progression.</p>
-            <div class="split">
-              <div class="info-card"><div class="icon">8×</div><h3>Redundant propulsion</h3><p>Eight actuators create additional control-allocation options, but also a larger space of nominal and degraded cases to evaluate.</p></div>
-              <div class="info-card"><div class="icon">H</div><h3>Human mission</h3><p>Emergency-response scenarios put safety margins, predictable behaviour and verification discipline ahead of spectacle.</p></div>
-            </div>
-          </section>
-
-          <section class="content-section reveal" id="contribution">
-            <div class="section-kicker"><span>02</span>My Contribution</div>
-            <h2>Control allocation and validation for safety-critical flight.</h2>
-            <div class="responsibility-list">
-              <div class="responsibility"><div class="num">01</div><div><h3>Control-allocation development</h3><p>Developed allocation logic that maps vehicle-level force and moment requests across the octacopter’s actuator set.</p></div></div>
-              <div class="responsibility"><div class="num">02</div><div><h3>Simulation validation</h3><p>Built and evaluated control workflows in MATLAB and the UAV Toolbox before moving toward flight hardware.</p></div></div>
-              <div class="responsibility"><div class="num">03</div><div><h3>Mission-oriented control</h3><p>Contributed robust strategies for emergency-response profiles with attention to stability, performance and safety margins.</p></div></div>
-              <div class="responsibility"><div class="num">04</div><div><h3>Flight-test support</h3><p>Supported the progression from simulation toward Pixhawk-based integration and practical aircraft testing.</p></div></div>
-            </div>
-          </section>
-
-          <section class="content-section reveal" id="approach">
-            <div class="section-kicker"><span>03</span>Control &amp; test approach</div>
-            <h2>Build confidence in layers before expanding the envelope.</h2>
-            <div class="workflow">
-              <div class="step"><h3>Model</h3><p>Represent vehicle dynamics, actuator geometry and achievable force/moment combinations.</p></div>
-              <div class="step"><h3>Allocate</h3><p>Distribute control demand across eight propulsors while respecting constraints.</p></div>
-              <div class="step"><h3>Validate</h3><p>Exercise nominal and safety-relevant cases in MATLAB UAV Toolbox workflows.</p></div>
-              <div class="step"><h3>Integrate</h3><p>Move verified logic toward Pixhawk hardware and controlled flight-test activity.</p></div>
-            </div>
-            <div class="callout"><strong>Safety principle</strong>Redundancy is useful only when the controller understands what authority remains. Allocation and degraded-mode thinking therefore belong to the control architecture—not as an afterthought during testing.</div>
-          </section>
-
-          <section class="content-section reveal" id="team">
-            <div class="section-kicker"><span>04</span>Team &amp; contributors</div>
-            <h2>One flight-control contribution inside a broad aircraft team.</h2>
-            <div class="people">
-              <div class="person"><span class="person-label">Flight Testing &amp; control</span><h3>Aqib Habib</h3><p>Control allocation, simulation validation, mission-oriented control and flight-test support.</p></div>
-              <div class="person"><span class="person-label">Team Leads</span><h3>Agustina Ulloa Romero &amp; Pranit Sonigra</h3></div>
-              <div class="person"><span class="person-label">Multidisciplinary team</span><h3>HORYZN</h3><p>Contributors across controls, structures, propulsion, electronics, manufacturing, operations and programme management.</p></div>
-            </div>
-          </section>
-
-          <section class="content-section reveal" id="results">
-            <div class="section-kicker"><span>05</span>Results</div>
-            <h2>Competition progress backed by a credible technical programme.</h2>
-            <p>HORYZN advanced through the first and second stages of the GoAero Safety Challenge. The control work established simulation-tested allocation and integration workflows for the manned octacopter while the wider team developed Isar Falke as an emergency-response vehicle.</p>
-            <div class="outcomes">
-              <div class="outcome"><div class="outcome-value">8</div><div class="outcome-label">Actuators represented in control allocation</div></div>
-              <div class="outcome"><div class="outcome-value">2</div><div class="outcome-label">GoAero stages successfully advanced through</div></div>
-              <div class="outcome"><div class="outcome-value">1</div><div class="outcome-label">Integrated emergency-response aircraft concept</div></div>
-            </div>
-            <div class="evidence">
-              <a class="button primary" href="https://www.goaeroprize.com/stage-2-winning-teams/horyzn" target="_blank" rel="noopener">View Stage 2 Profile ↗</a>
-              <a class="button secondary" href="https://www.ed.tum.de/en/ed/news-single-view-start/article/horyzn-secures-global-victory-in-goaero-mission/" target="_blank" rel="noopener">Read Project Highlights ↗</a>
-            </div>
-          </section>
-        </article>
-      </div>
-    </div>
-  </main>
-
-  <nav class="project-switcher" aria-label="Other projects"><div class="wrap">
-    <a class="project-link" href="fighter-aircraft-demonstrator.html"><span>← Previous project</span><strong>Fighter Aircraft Demonstrator</strong></a>
-    <a class="project-link next" href="baja-sae.html"><span>Next project →</span><strong>BAJA SAE Off-Road Vehicle</strong></a>
-  </div></nav>
-  <footer><div class="wrap foot-inner"><span>© <span data-year></span> Aqib Habib · Munich</span><a href="../index.html#work">Back to selected projects ↑</a></div></footer>
-  <script src="../assets/project-details.js"></script>
-</body>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="../assets/ah.svg" rel="icon"/>
+<title>Manned Octacopter · GoAERO — Aqib Habib</title>
+<meta content="Safety-critical control allocation and flight-test work for HORYZN's Isar Falke manned octacopter in the GoAERO Safety Challenge." name="description"/>
+<meta content="Manned Octacopter · GoAERO Safety Challenge — Aqib Habib" property="og:title"/>
+<meta content="Control, flight-test and team contributions to an emergency-response eVTOL demonstrator." property="og:description"/>
+<meta content="article" property="og:type"/>
+<link href="../assets/flight.css" rel="stylesheet"/><link href="../assets/portfolio.css" rel="stylesheet"/></head>
+<body class="study" data-theme="violet">
+<a class="skip" href="#project-story">Skip To Project Details</a>
+<header class="mast subpage">
+<div class="frame">
+<a aria-label="Aqib Habib home" class="identity" href="../index.html#top"><svg aria-hidden="true" class="ah" viewBox="0 0 64 36"><path d="M0 34 24 2h9l-8 32h-8l5-19L9 34zm30 0 8-32h8l-3 12h10l3-12h8l-8 32h-8l3-13H41l-3 13z" fill="currentColor"></path><path d="M0 22 17 2h-7z" fill="#ff803b"></path></svg></a>
+<nav aria-label="Primary" id="navlinks">
+<a href="../index.html#top">Overview</a>
+<a href="../index.html#work">Projects</a>
+<a href="../index.html#research">Research</a>
+<a href="../index.html#experience">Experience</a>
+<a href="../my-story.html">My Story</a>
+</nav>
+<a class="reach" href="../index.html#contact">Get In Touch <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
+<button aria-controls="navlinks" aria-expanded="false" aria-label="Navigation Menu" id="menuBtn"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="20"><path d="M2 8h20M2 16h20"></path></svg></button>
+</div>
+<div class="read-progress"></div></header>
+<main id="top">
+<section class="project-hero">
+<div class="wrap">
+<div class="breadcrumb"><a href="../index.html#work">← All Projects</a><span>Project 04 / 07</span></div>
+<div class="hero-grid">
+<div class="reveal">
+<span class="eyebrow">Flight Test · Safety · Control</span>
+<h1>Isar Falke</h1>
+<p class="hero-lede">I worked on flight testing and control for HORYZN’s eight-rotor emergency response aircraft in the GoAERO Challenge.</p>
+<div class="hero-actions">
+<a class="button primary" href="https://www.goaeroprize.com/stage-2-winning-teams/horyzn" rel="noopener" target="_blank">Challenge Profile ↗</a>
+<a class="button secondary" href="https://horyzn.org/" rel="noopener" target="_blank">Meet HORYZN ↗</a>
+</div>
+</div>
+<div class="hero-visual reveal" data-label="Octacopter · control allocation topology"><img alt="Concept rendering of the project" height="1152" src="../assets/images/octacopter.png" width="2048"/><small>Concept Render · Isar Falke Octacopter</small></div>
+</div>
+</div>
+</section>
+<div class="facts-bar"><div class="wrap facts">
+<div class="fact"><span class="fact-label">Period</span><span class="fact-value">2024–2025</span></div>
+<div class="fact"><span class="fact-label">Team</span><span class="fact-value">HORYZN · Munich</span></div>
+<div class="fact"><span class="fact-label">My Role</span><span class="fact-value">Flight Testing &amp; Control</span></div>
+<div class="fact"><span class="fact-label">Aircraft</span><span class="fact-value">Isar Falke · eVTOL</span></div>
+</div></div>
+<div class="project-main" id="project-story">
+<div class="wrap content-grid">
+<aside aria-label="On this page" class="toc">
+<div class="toc-label">On This Page</div>
+<nav><a href="#overview">Overview</a><a href="#contribution">My Contribution</a><a href="#approach">Approach</a><a href="#team">Contributors</a><a href="#results">Results</a></nav>
+</aside>
+<article class="story">
+<section class="content-section reveal" id="overview">
+<div class="section-kicker"><span>01</span>Project Overview</div>
+<h2>Flight Control For Emergency Response</h2>
+<p class="lead">The GoAERO challenge centres on compact, rapidly deployable aircraft that can reach places where roads and runways cannot. For a manned multicopter, control decisions must be made with explicit attention to redundancy, degraded operation and safe test progression.</p>
+<div class="split">
+<div class="info-card"><div class="icon">8×</div><h3>Redundant Propulsion</h3><p>Eight actuators create additional control-allocation options, but also a larger space of nominal and degraded cases to evaluate.</p></div>
+<div class="info-card"><div class="icon">H</div><h3>Human Mission</h3><p>Emergency-response scenarios put safety margins, predictable behaviour and verification discipline ahead of spectacle.</p></div>
+</div>
+</section>
+<section class="content-section reveal" id="contribution">
+<div class="section-kicker"><span>02</span>My Contribution</div>
+<h2>Control Allocation And Validation</h2>
+<div class="responsibility-list">
+<div class="responsibility"><div class="num">01</div><div><h3>Control-Allocation Development</h3><p>Developed allocation logic that maps vehicle-level force and moment requests across the octacopter’s actuator set.</p></div></div>
+<div class="responsibility"><div class="num">02</div><div><h3>Simulation Validation</h3><p>Built and evaluated control workflows in MATLAB and the UAV Toolbox before moving toward flight hardware.</p></div></div>
+<div class="responsibility"><div class="num">03</div><div><h3>Mission-Oriented Control</h3><p>Contributed robust strategies for emergency-response profiles with attention to stability, performance and safety margins.</p></div></div>
+<div class="responsibility"><div class="num">04</div><div><h3>Flight-Test Support</h3><p>Supported the progression from simulation toward Pixhawk-based integration and practical aircraft testing.</p></div></div>
+</div>
+</section>
+<section class="content-section reveal" id="approach">
+<div class="section-kicker"><span>03</span>Control &amp; Test Approach</div>
+<h2>From Simulation To Flight Testing</h2>
+<div class="workflow">
+<div class="step"><h3>Model</h3><p>Represent vehicle dynamics, actuator geometry and achievable force/moment combinations.</p></div>
+<div class="step"><h3>Allocate</h3><p>Distribute control demand across eight propulsors while respecting constraints.</p></div>
+<div class="step"><h3>Validate</h3><p>Exercise nominal and safety-relevant cases in MATLAB UAV Toolbox workflows.</p></div>
+<div class="step"><h3>Integrate</h3><p>Move verified logic toward Pixhawk hardware and controlled flight-test activity.</p></div>
+</div>
+<div class="callout"><strong>Safety Principle</strong>Redundancy is useful only when the controller understands what authority remains. Allocation and degraded-mode thinking therefore belong to the control architecture—not as an afterthought during testing.</div>
+</section>
+<section class="content-section reveal" id="team">
+<div class="section-kicker"><span>04</span>Team &amp; Contributors</div>
+<h2>The HORYZN Team</h2>
+<div class="people">
+<div class="person"><span class="person-label">Flight Testing &amp; Control</span><h3>Aqib Habib</h3><p>Control allocation, simulation validation, mission-oriented control and flight-test support.</p></div>
+<div class="person"><span class="person-label">Team Leads</span><h3>Agustina Ulloa Romero &amp; Pranit Sonigra</h3></div>
+<div class="person"><span class="person-label">Multidisciplinary Team</span><h3>HORYZN</h3><p>Contributors across controls, structures, propulsion, electronics, manufacturing, operations and programme management.</p></div>
+</div>
+</section>
+<section class="content-section reveal" id="results">
+<div class="section-kicker"><span>05</span>Results</div>
+<h2>GoAERO Challenge Results</h2>
+<p>HORYZN advanced through the first and second stages of the GoAERO Safety Challenge. The control work established simulation-tested allocation and integration workflows for the manned octacopter while the wider team developed Isar Falke as an emergency-response vehicle.</p>
+<div class="outcomes">
+<div class="outcome"><div class="outcome-value">8</div><div class="outcome-label">Actuators represented in control allocation</div></div>
+<div class="outcome"><div class="outcome-value">2</div><div class="outcome-label">GoAERO stages successfully advanced through</div></div>
+<div class="outcome"><div class="outcome-value">1</div><div class="outcome-label">Integrated emergency-response aircraft concept</div></div>
+</div>
+<div class="evidence">
+<a class="button primary" href="https://www.goaeroprize.com/stage-2-winning-teams/horyzn" rel="noopener" target="_blank">View Stage 2 Profile ↗</a>
+<a class="button secondary" href="https://www.ed.tum.de/en/ed/news-single-view-start/article/horyzn-secures-global-victory-in-goaero-mission/" rel="noopener" target="_blank">Read Project Highlights ↗</a>
+</div>
+</section>
+</article>
+</div>
+</div>
+</main>
+<nav aria-label="Other projects" class="project-switcher"><div class="wrap"><a href="multirotor-autonomy.html"><img alt="" decoding="async" loading="lazy" src="../assets/images/autonomy.png"/><div><span>← Previous Project</span><strong>Multirotor Autonomy</strong></div></a><a href="fighter-aircraft-demonstrator.html"><img alt="" decoding="async" loading="lazy" src="../assets/images/fighter.png"/><div><span>Next Project →</span><strong>Aircraft Structures</strong></div></a></div></nav><footer><div class="frame"><a href="../index.html">© <span id="yr"></span> Aqib Habib</a><a href="mailto:aqib.habib@tum.de">aqib.habib@tum.de ↗</a><a href="#top">Back To Top ↑</a></div></footer>
+<script src="../assets/flight.js"></script></body>
 </html>
