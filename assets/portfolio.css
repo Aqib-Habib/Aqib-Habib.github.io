@@ -296,3 +296,16 @@ h1,h2,h3,h4{letter-spacing:-.032em}
   .bench-tools li:before{top:22px}
   .bench-photo a{width:32px;height:32px;font-size:12px}
 }
+
+.equipment{margin-top:52px}
+.equipment h4{font-size:clamp(26px,2.4vw,36px)}
+.equipment>p{max-width:76ch;margin:15px 0 26px}
+.equipment-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.equipment-grid article{border:1px solid var(--line);border-radius:12px;background:var(--ink-1);padding-bottom:26px}
+.equipment-grid a{display:block;position:relative;border-radius:11px 11px 0 0;overflow:hidden}
+.equipment-grid a:after{content:'↗';position:absolute;right:12px;top:12px;padding:2px 9px;border-radius:5px;color:white;background:#061325ce}
+.equipment-grid a:hover:after{color:var(--ink);background:var(--signal)}
+.equipment-grid h5{font-size:clamp(21px,1.8vw,28px);font-weight:600;line-height:1.2;letter-spacing:-.03em;margin:24px 6% 14px}
+.equipment-grid ul{margin-inline:6%;color:var(--muted)}
+.equipment-grid li+li{margin-top:4px}
+@media(max-width:760px){.equipment-grid{grid-template-columns:minmax(0,1fr);gap:20px}}
